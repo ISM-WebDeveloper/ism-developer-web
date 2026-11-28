@@ -22,7 +22,7 @@ import {
 } from "../../features/prequote/ConfiguratorPrequoteModal";
 import {
   calculateConfiguratorTotals,
-  formatConfiguratorNumber,
+  formatConfiguratorPriceUF,
   getActivityHours,
   getActivityQuantityFactor,
   getConfiguredActivityHours,
@@ -566,11 +566,14 @@ export function StandardPlatformCatalogPage({
   }, [
     calculationState,
     catalog.contingencyRate,
+    catalog.hourlyRateUF,
     configuredServices,
     engine,
     state,
   ]);
 
+  const estimatedPriceUF = totals.services.length > 0 ? totals.finalValueUF : null;
+  const estimatedPriceLabel = formatConfiguratorPriceUF(estimatedPriceUF);
 
   const warnings = useMemo(
     () => engine.getWarnings(state),
@@ -991,7 +994,7 @@ export function StandardPlatformCatalogPage({
         hourlyRateUF: totals.hourlyRateUF ?? 0,
         technicalValueUF: totals.technicalValueUF ?? 0,
         contingencyValueUF: totals.contingencyValueUF ?? 0,
-        finalValueUF: totals.finalValueUF ?? 0,
+        finalValueUF: estimatedPriceUF,
         contingencyHours: totals.contingency,
         commercialHours: totals.commercial,
         modules: totals.services.length,
@@ -1233,7 +1236,7 @@ export function StandardPlatformCatalogPage({
             <div className="ism-final-value-card">
               <div className="ism-final-value-card__header">
                 <div>
-                  <span>Estimación de alcance</span>
+                  <span>Cotización referencial</span>
                   <strong>Resumen referencial de tu configuración</strong>
                 </div>
               </div>
@@ -1258,8 +1261,8 @@ export function StandardPlatformCatalogPage({
               </div>
 
               <div className="ibm-kpi ibm-kpi--total ism-final-total">
-                <span>Horas estimadas aproximadas</span>
-                <strong>{formatConfiguratorNumber(totals.commercial)} HH</strong>
+                <span>Precio estimado</span>
+                <strong>{estimatedPriceLabel}</strong>
               </div>
 
               <p className="ibm-footer-note">
@@ -1372,8 +1375,8 @@ export function StandardPlatformCatalogPage({
             </div>
 
             <div className="ibm-footer-note">
-              Las horas mostradas son aproximadas y pueden variar después de la
-              revisión técnica y confirmación del alcance.
+              El precio en UF puede variar después de la revisión técnica y
+              confirmación del alcance.
             </div>
           </section>
 
@@ -1416,6 +1419,7 @@ export function StandardPlatformCatalogPage({
 
       <ConfiguratorPrequoteModal
         configuration={createConfiguratorQuoteConfiguration()}
+        estimatedPriceLabel={estimatedPriceLabel}
         onClose={() => setPrequoteOpen(false)}
         open={prequoteOpen}
       />
@@ -1473,8 +1477,8 @@ export function StandardPlatformCatalogPage({
                   <strong>{totals.services.length}</strong>
                 </div>
                 <div className="ism-export-review__commercial-total">
-                  <span>Horas estimadas aproximadas</span>
-                  <strong>{formatConfiguratorNumber(totals.commercial)} HH</strong>
+                  <span>Precio estimado</span>
+                  <strong>{estimatedPriceLabel}</strong>
                 </div>
               </section>
 

@@ -49,7 +49,7 @@ export interface CatalogReportTotals {
   hourlyRateUF: number;
   technicalValueUF: number;
   contingencyValueUF: number;
-  finalValueUF: number;
+  finalValueUF: number | null;
   /** Campos heredados: se mantienen para compatibilidad interna. */
   contingencyHours: number;
   commercialHours: number;
@@ -143,7 +143,7 @@ const EXCEL_MIME_TYPE =
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
 const DEFAULT_NOTES = [
-  "Las horas indicadas corresponden a una estimación aproximada del alcance seleccionado.",
+  "El precio en UF corresponde a una estimación del alcance seleccionado.",
   "Las actividades recomendadas no forman parte del alcance seleccionado.",
   "El resultado está sujeto a revisión técnica y confirmación de alcance por ISM Developer.",
 ];
@@ -175,11 +175,13 @@ function getFormattedDate(date: Date): string {
   }).format(date);
 }
 
-function formatDecimal(value: number): string {
-  return new Intl.NumberFormat("es-CL", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(value);
+const priceFormatter = new Intl.NumberFormat("es-CL", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+
+function formatEstimatedPrice(value: number | null): string {
+  return value === null ? "—" : `${priceFormatter.format(value)} UF`;
 }
 
 function getReportFileName(
@@ -658,7 +660,7 @@ function buildExcelSummarySheet(
 
   worksheet.mergeCells("A8:I8");
   worksheet.getCell("A8").value =
-    `Horas estimadas aproximadas: ${formatDecimal(report.totals.commercialHours)} HH`;
+    `Precio estimado: ${formatEstimatedPrice(report.totals.finalValueUF)}`;
   worksheet.getCell("A8").fill = {
     type: "pattern",
     pattern: "solid",
@@ -783,7 +785,7 @@ function buildExcelSummarySheet(
   const totalRows = [
     ["Total de actividades incluidas", Math.round(report.totals.activities)],
     ["Servicios seleccionados", report.services.length],
-    ["HORAS ESTIMADAS APROXIMADAS", report.totals.commercialHours],
+    ["PRECIO ESTIMADO", report.totals.finalValueUF ?? "—"],
   ] as const;
 
   totalRows.forEach(([label, value], index) => {
@@ -828,7 +830,7 @@ function buildExcelSummarySheet(
       applyExcelCellBorder(cell);
     });
 
-    valueCell.numFmt = "0.00";
+    valueCell.numFmt = highlighted ? '0.00" UF"' : "0.00";
     worksheet.getRow(rowNumber).height =
       highlighted ? 26 : 22;
   });
@@ -1534,8 +1536,8 @@ function drawPdfSummary(
       highlighted: false,
     },
     {
-      label: "Horas estimadas aprox.",
-      value: `${formatDecimal(report.totals.commercialHours)} HH`,
+      label: "Precio estimado",
+      value: formatEstimatedPrice(report.totals.finalValueUF),
       highlighted: true,
     },
   ];
@@ -1710,7 +1712,7 @@ function drawPdfGeneralTotals(
   const rows = [
     ["Total de actividades incluidas", String(Math.round(report.totals.activities))],
     ["Servicios seleccionados", String(report.services.length)],
-    ["HORAS ESTIMADAS APROXIMADAS", `${formatDecimal(report.totals.commercialHours)} HH`],
+    ["PRECIO ESTIMADO", formatEstimatedPrice(report.totals.finalValueUF)],
   ];
 
   rows.forEach(([label, value], index) => {

@@ -89,15 +89,13 @@ export const ismServicesEngine = createStandardPlatformEngine({
   quantityEditable: false,
   report: {
     title: "Configuración de Servicios ISM Developer",
-    subtitle: "Estimación técnica consolidada de actividades y horas",
+    subtitle: "Alcance seleccionado y precio estimado en UF",
     fileNamePrefix: "ISM_Configuracion_Servicios",
     footerLabel: "Configurador de Servicios ISM Developer",
     workbookDescription:
       "Reporte técnico generado desde el Configurador de Servicios ISM Developer.",
     notes: [
-      "Cada actividad utiliza una única HH base definida en el Catálogo Maestro v2.3.",
-      "La reutilización o un esfuerzo extraordinario no modifican actividades individuales: se aplican como factor global al total del proyecto.",
-      "La contingencia se aplica una sola vez al final del cálculo.",
+      "El precio estimado aplica el factor de ejecución y la contingencia al total del proyecto.",
       "Las actividades obligatorias forman parte del alcance cuando se selecciona su servicio.",
       "Las actividades opcionales deben seleccionarse expresamente.",
     ],
@@ -170,7 +168,7 @@ export const ismServicesEngine = createStandardPlatformEngine({
 
     if (preliminaryActivities.length > 0) {
       warnings.push(
-        `${preliminaryActivities.length} actividades seleccionadas aún tienen horas preliminares y requieren revisión antes de emitir una cotización definitiva.`,
+        `${preliminaryActivities.length} actividades seleccionadas requieren validación antes de confirmar el precio definitivo.`,
       );
     }
 

@@ -114,8 +114,10 @@ try {
         "Módulos",
     ]);
     assert.deepEqual(["A7", "D7", "G7"].map((cell) => summary.getCell(cell).value), [1, 1, 1]);
-    assert.equal(summary.getCell("A15").value, "HORAS ESTIMADAS APROXIMADAS");
-    assert.equal(summary.getCell("H15").value, 15.96);
+    assert.equal(summary.getCell("A8").value, "Precio estimado: 13,41 UF");
+    assert.equal(summary.getCell("A15").value, "PRECIO ESTIMADO");
+    assert.equal(summary.getCell("H15").value, 13.4064);
+    assert.equal(summary.getCell("H15").numFmt, '0.00" UF"');
 
     delete globalThis.window;
     delete globalThis.document;
@@ -137,7 +139,7 @@ try {
     assert.equal(pdf.subarray(0, 8).toString(), "%PDF-1.3");
     assert.ok(pdf.toString("latin1").includes("%%EOF"));
 
-    console.log("Exportaciones del configurador: 14 comprobaciones aprobadas.");
+    console.log("Exportaciones del configurador: comprobaciones aprobadas.");
 } finally {
     process.chdir(originalDirectory);
     globalThis.window = originalWindow;

@@ -42,6 +42,7 @@ export interface ConfiguratorQuoteConfiguration {
 
 interface ConfiguratorPrequoteModalProps {
   configuration: ConfiguratorQuoteConfiguration;
+  estimatedPriceLabel: string;
   onClose: () => void;
   open: boolean;
 }
@@ -78,13 +79,6 @@ const TURNSTILE_SCRIPT_URL =
 // ==================================================
 // FUNCIONES AUXILIARES
 // ==================================================
-
-function formatHours(value: number): string {
-  return new Intl.NumberFormat("es-CL", {
-    maximumFractionDigits: 2,
-    minimumFractionDigits: 0,
-  }).format(value);
-}
 
 async function waitForTurnstileApi(timeoutMs = 8_000): Promise<TurnstileApi> {
   if (window.turnstile) {
@@ -127,6 +121,7 @@ async function waitForTurnstileApi(timeoutMs = 8_000): Promise<TurnstileApi> {
 
 export function ConfiguratorPrequoteModal({
   configuration,
+  estimatedPriceLabel,
   onClose,
   open,
 }: ConfiguratorPrequoteModalProps) {
@@ -431,8 +426,8 @@ export function ConfiguratorPrequoteModal({
                 <strong>{configuration.totals.activities}</strong>
               </div>
               <div>
-                <span>HH aproximadas</span>
-                <strong>{formatHours(configuration.totals.commercialHours)}</strong>
+                <span>Precio estimado</span>
+                <strong>{estimatedPriceLabel}</strong>
               </div>
             </div>
 

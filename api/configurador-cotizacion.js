@@ -19,6 +19,7 @@
 // ============================================================================
 
 import { readLimitedJson } from "./_config/read-limited-json.js";
+import { ismGuideTechnicalCatalog } from "./_generated/ism-guide-catalog.js";
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 const TURNSTILE_VERIFY_ENDPOINT = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
@@ -63,6 +64,11 @@ function numberOrZero(value) {
 function formatHours(value) {
     return `${numberOrZero(value).toFixed(2)} HH`;
 }
+
+const priceFormatter = new Intl.NumberFormat("es-CL", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+});
 
 // ============================================================================
 // 03. VALIDACIÓN DEL CONTACTO
@@ -245,6 +251,7 @@ function normalizeConfiguration(payload) {
 // ============================================================================
 
 function buildEmail(payload, contact, configuration) {
+    const price = configuration.totals.commercialHours * ismGuideTechnicalCatalog.hourlyRateUF;
     const rows = [
         ["Nombre", contact.name],
         ["Correo", contact.email],
@@ -253,8 +260,8 @@ function buildEmail(payload, contact, configuration) {
         ["Servicios seleccionados", String(configuration.services.length)],
         ["Actividades seleccionadas", String(configuration.totals.activities)],
         ["Nivel de servicio", configuration.totals.serviceLevel],
+        ["Precio estimado", `${priceFormatter.format(price)} UF`],
         ["HH técnicas", formatHours(configuration.totals.technicalHours)],
-        ["HH estimadas aproximadas", formatHours(configuration.totals.commercialHours)],
         ["Catálogo", configuration.catalogVersion],
         ["Versión de aplicación", configuration.applicationVersion],
         ["Compromiso de respuesta", "Dentro de las primeras 48 hrs hábiles"],
@@ -340,7 +347,7 @@ function buildEmail(payload, contact, configuration) {
 
                     <div style="margin:18px 0 0;padding:13px 14px;border:1px solid #b9e4ef;border-radius:12px;background:#f3fcff;">
                         <strong style="display:block;color:#075f7b;font-size:12px;">Revisión requerida</strong>
-                        <p style="margin:6px 0 0;color:#557184;font-size:11px;line-height:1.45;">Las HH son referenciales y provienen de la configuración enviada. Validar alcance, dependencias y exclusiones antes de emitir una cotización formal.</p>
+                        <p style="margin:6px 0 0;color:#557184;font-size:11px;line-height:1.45;">El precio en UF es referencial y se estima a partir de la configuración enviada. Validar el alcance antes de emitir una cotización formal.</p>
                     </div>
 
                     <div style="margin-top:18px;">

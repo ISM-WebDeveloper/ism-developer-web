@@ -73,8 +73,8 @@ const numberFormatter = new Intl.NumberFormat("es-CL", {
 // FUNCIONES AUXILIARES
 // ==================================================
 
-export function formatConfiguratorNumber(value: number): string {
-  return numberFormatter.format(value);
+export function formatConfiguratorPriceUF(value: number | null): string {
+  return value === null ? "—" : `${numberFormatter.format(value)} UF`;
 }
 
 export function getActivityHours(

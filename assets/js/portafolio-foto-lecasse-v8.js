@@ -648,24 +648,24 @@ const projects = [
             description: "La portada presenta a Maciel Gumera, su propuesta de asesoría y los accesos a servicios y contacto. Los visitantes pueden cambiar de idioma desde la cabecera.",
             focus: "Portada multilingüe",
             result: "Identidad y presentación",
-            image: "assets/img/portfolio/maciel-gumera-inicio.webp",
-            alt: "Portada en español del sitio web de Maciel Gumera con su presentación y accesos de asesoría"
+            image: "assets/img/portfolio/maciel-gumera-inicio-escena.webp",
+            alt: "Dos personas consultan la portada en español de Maciel Gumera en un portátil"
         },
         {
             title: "Servicios organizados según la necesidad",
             description: "El sitio organiza los servicios en tres grupos: seguros para visitantes, seguros de vida y ahorro. Cada grupo tiene acceso a información más detallada.",
             focus: "Catálogo de servicios",
             result: "Navegación por tema",
-            image: "assets/img/portfolio/maciel-gumera-servicios.webp",
-            alt: "Catálogo de Maciel Gumera con tarjetas de seguros para visitantes, seguros de vida y ahorro"
+            image: "assets/img/portfolio/maciel-gumera-servicios-escena.webp",
+            alt: "Una asesora presenta el catálogo de seguros y ahorro de Maciel Gumera en una pantalla"
         },
         {
             title: "Contacto directo para coordinar una asesoría",
             description: "La sección de contacto reúne un formulario y accesos a los canales de atención para iniciar una consulta con Maciel Gumera.",
             focus: "Contacto",
             result: "Consultas directas",
-            image: "assets/img/portfolio/maciel-gumera-contacto.webp",
-            alt: "Sección de contacto de Maciel Gumera con formulario y opciones de atención"
+            image: "assets/img/portfolio/maciel-gumera-contacto-escena.webp",
+            alt: "Una persona consulta el formulario de contacto de Maciel Gumera en un monitor"
         }
     ],
     analysis: [
