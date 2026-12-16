@@ -1,4 +1,4 @@
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,6 +6,11 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL(".", import.meta.url));
 const port = Number.parseInt(process.env.PORT || "4173", 10);
 const host = process.env.HOST || "127.0.0.1";
+const meetingPreview = process.env.NODE_ENV !== "production" && host === "127.0.0.1"
+    && process.env.ISM_MEETING_PREVIEW === "1";
+const meetingSetupPath = process.env.ISM_MEETING_PREVIEW_CONFIG;
+const meetingFolder = resolve(root, "reuniones") + sep;
+const filesystemCase = path => process.platform === "win32" ? path.toLowerCase() : path;
 
 const mimeTypes = {
     ".css": "text/css; charset=utf-8",
@@ -50,6 +55,37 @@ const server = createServer((request, response) => {
         return;
     }
 
+    if (filesystemCase(filePath).startsWith(filesystemCase(meetingFolder))) {
+        if (!meetingPreview || !["GET", "HEAD"].includes(request.method)) {
+            response.writeHead(404).end();
+            return;
+        }
+        if (filePath === resolve(root, "reuniones/config.json")) {
+            // Project only the public contract. Read on request to reflect changes to the test notice.
+            let config = { enabled: false };
+            try {
+                const value = JSON.parse(readFileSync(meetingSetupPath, "utf8"));
+                const { endpoint, horizonDays, siteKey, privacy, demo } = value;
+                if (/^http:\/\/127\.0\.0\.1:[0-9]{1,5}\/functions\/v1\/ism-meeting-public$/.test(endpoint)
+                    && new URL(endpoint).port
+                    && Number.isInteger(horizonDays) && horizonDays >= 1 && horizonDays <= 90
+                    && typeof siteKey === "string" && /^[\w-]{1,128}$/.test(siteKey)
+                    && typeof privacy?.version === "string" && /^[A-Za-z0-9][\w.-]{0,39}$/.test(privacy.version)
+                    && typeof privacy.text === "string" && privacy.text.trim() && privacy.text.length <= 8000) {
+                    config = {
+                        enabled: true, endpoint, horizonDays, siteKey, demo: demo === true,
+                        privacy: { version: privacy.version, text: privacy.text }
+                    };
+                }
+            } catch {
+                // A missing or invalid local configuration leaves scheduling unavailable.
+            }
+            response.writeHead(200, { "Cache-Control": "no-store", "Content-Type": mimeTypes[".json"] });
+            response.end(request.method === "HEAD" ? undefined : JSON.stringify(config));
+            return;
+        }
+    }
+
     if (!existsSync(filePath) || !statSync(filePath).isFile()) {
         response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
         response.end("Recurso no encontrado.");
@@ -72,6 +108,12 @@ const server = createServer((request, response) => {
 
     if (request.method === "HEAD") {
         response.end();
+        return;
+    }
+
+    if (meetingPreview && filePath === resolve(root, "index.html")) {
+        response.end(readFileSync(filePath, "utf8").replace("<!-- ism-meeting-preview -->",
+            '<a class="btn-secondary btn-small" href="/reuniones/">Agendar reunión</a>'));
         return;
     }
 

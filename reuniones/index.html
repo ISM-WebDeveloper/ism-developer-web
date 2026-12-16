@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#08111f">
+    <title>Agendar reunión | ISM Developer</title>
+    <link rel="icon" href="/ism-favicon-v4.ico">
+    <link rel="stylesheet" href="./meeting.css">
+    <script defer src="/assets/vendor/lucide-index.min.js"></script>
+    <script type="module" src="./wizard.js"></script>
+</head>
+<body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="topbar">
+        <div class="frame topbar-inner">
+            <a class="brand" href="/" aria-label="ISM Developer, inicio">
+                <img src="/assets/img/logo-horizontal-tight.svg" alt="" width="174" height="41">
+            </a>
+            <a class="home-link" href="/#contacto"><i data-lucide="arrow-left" aria-hidden="true"></i> Volver al sitio</a>
+        </div>
+    </header>
+    <main id="contenido" class="frame meeting-layout">
+        <aside class="intro" aria-label="Sobre la reunión">
+            <p class="product-name"><i data-lucide="calendar-check" aria-hidden="true"></i> ISM Meeting</p>
+            <h1>Agendemos<br class="desktop-break"> una reunión.</h1>
+            <p class="intro-copy">Cuéntanos qué tienes en mente y elige un horario para conversar con el equipo de ISM Developer.</p>
+            <ul class="meeting-facts">
+                <li><i data-lucide="clock-3" aria-hidden="true"></i><span><strong>30 minutos</strong><small>Horario de Santiago, Chile</small></span></li>
+                <li><i data-lucide="messages-square" aria-hidden="true"></i><span><strong>Confirmación por ISM</strong><small>Revisaremos tu solicitud antes de confirmar.</small></span></li>
+            </ul>
+            <p class="demo-flag" id="demo-note" hidden>DEMO LOCAL · Horarios y datos de prueba</p>
+        </aside>
+
+        <section class="wizard" aria-label="Solicitud de reunión">
+            <p class="initial-status" id="initial-status" role="status">Cargando agenda…</p>
+            <form id="wizard-form" novalidate hidden>
+                <ol class="steps" aria-label="Progreso de la solicitud">
+                    <li aria-current="step"><span>1</span><span>Objetivo</span></li>
+                    <li><span>2</span><span>Horario</span></li>
+                    <li><span>3</span><span>Tus datos</span></li>
+                    <li><span>4</span><span>Revisión</span></li>
+                </ol>
+                <div class="stage" data-step="0" aria-labelledby="step-goal">
+                    <header class="stage-head">
+                        <h2 id="step-goal" tabindex="-1">Conversemos sobre lo que necesitas</h2>
+                        <p>Elige el objetivo principal de la reunión.</p>
+                    </header>
+                    <fieldset class="goals" aria-labelledby="step-goal" aria-describedby="step-error">
+                        <label class="goal-card">
+                            <input type="radio" name="goal" value="new_project" required>
+                            <span class="goal-icon"><i data-lucide="sparkles" aria-hidden="true"></i></span>
+                            <span class="goal-copy"><strong>Quiero desarrollar un proyecto desde cero</strong><small>Exploremos tu idea y los primeros pasos.</small></span>
+                            <span class="goal-mark" aria-hidden="true"></span>
+                            <span class="selected-text" aria-hidden="true">Seleccionado</span>
+                        </label>
+                        <label class="goal-card">
+                            <input type="radio" name="goal" value="improve_project" required>
+                            <span class="goal-icon"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></span>
+                            <span class="goal-copy"><strong>Quiero mejorar un proyecto existente</strong><small>Revisemos qué funciona hoy y qué quieres mejorar.</small></span>
+                            <span class="goal-mark" aria-hidden="true"></span>
+                            <span class="selected-text" aria-hidden="true">Seleccionado</span>
+                        </label>
+                        <label class="goal-card">
+                            <input type="radio" name="goal" value="learn_services" required>
+                            <span class="goal-icon"><i data-lucide="messages-square" aria-hidden="true"></i></span>
+                            <span class="goal-copy"><strong>Quiero conocer sus servicios</strong><small>Conversemos sobre nuestras soluciones y cómo podemos ayudarte.</small></span>
+                            <span class="goal-mark" aria-hidden="true"></span>
+                            <span class="selected-text" aria-hidden="true">Seleccionado</span>
+                        </label>
+                    </fieldset>
+                </div>
+                <div class="stage" data-step="1" aria-labelledby="step-time" hidden>
+                    <header class="stage-head">
+                        <h2 id="step-time" tabindex="-1">Elige fecha y hora</h2>
+                        <p>Los horarios se muestran en la hora local de Santiago, Chile.</p>
+                    </header>
+                    <div class="week-bar">
+                        <button class="icon-button" id="prev-week" type="button" aria-label="Semana anterior"><i data-lucide="arrow-left" aria-hidden="true"></i></button>
+                        <p id="week-label" aria-live="polite"></p>
+                        <button class="icon-button" id="next-week" type="button" aria-label="Semana siguiente"><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                    <div id="schedule" aria-busy="false">
+                        <p class="schedule-status" id="schedule-status" role="status"></p>
+                        <button class="text-button" id="retry-slots" type="button" hidden>Volver a consultar</button>
+                        <fieldset class="date-list choice-list" id="dates" hidden>
+                            <legend class="sr-only">Fecha disponible</legend>
+                            <div id="date-options"></div>
+                        </fieldset>
+                        <fieldset class="hour-list choice-list" id="hours" hidden>
+                            <legend id="hour-label"></legend>
+                            <div id="hour-options"></div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="stage" data-step="2" aria-labelledby="step-details" hidden>
+                    <header class="stage-head">
+                        <h2 id="step-details" tabindex="-1">Cuéntanos quién eres</h2>
+                        <p>Usaremos tus datos para gestionar esta solicitud.</p>
+                    </header>
+                    <div class="fields">
+                        <div class="field">
+                            <label for="name">Nombre completo</label>
+                            <input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+                            <span class="field-error" id="name-error"></span>
+                        </div>
+                        <div class="field">
+                            <label for="email">Correo electrónico</label>
+                            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error">
+                            <span class="field-error" id="email-error"></span>
+                        </div>
+                        <div class="field wide">
+                            <label for="company">Empresa <small>Opcional</small></label>
+                            <input id="company" name="company" autocomplete="organization" maxlength="120" aria-describedby="company-error">
+                            <span class="field-error" id="company-error"></span>
+                        </div>
+                        <div class="field wide">
+                            <label for="message">Mensaje <small>Opcional</small></label>
+                            <textarea id="message" name="message" maxlength="600" rows="3" aria-describedby="message-help message-error"></textarea>
+                            <span id="message-help" class="field-help">Comparte brevemente qué te gustaría conversar, hasta 600 caracteres.</span>
+                            <span class="field-error" id="message-error"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stage" data-step="3" aria-labelledby="step-review" hidden>
+                    <header class="stage-head">
+                        <h2 id="step-review" tabindex="-1">Revisa tu solicitud</h2>
+                        <p>Comprueba la información antes de enviarla a ISM.</p>
+                    </header>
+                    <div class="review-list">
+                        <section><div><h3>Objetivo</h3><p id="review-goal"></p></div><button type="button" class="text-button" data-edit="0" aria-label="Editar objetivo">Editar</button></section>
+                        <section><div><h3>Fecha y hora</h3><p id="review-slot"></p></div><button type="button" class="text-button" data-edit="1" aria-label="Editar horario">Editar</button></section>
+                        <section><div><h3>Tus datos</h3><div id="review-details"></div></div><button type="button" class="text-button" data-edit="2" aria-label="Editar tus datos">Editar</button></section>
+                    </div>
+                    <div class="privacy-box">
+                        <div class="privacy-title"><h3>Tratamiento de datos</h3><span id="privacy-version"></span></div>
+                        <p id="privacy-text"></p>
+                        <label class="consent-label"><input id="privacy-accepted" type="checkbox" required aria-describedby="privacy-text step-error"> He leído y acepto el aviso de tratamiento de datos.</label>
+                        <button id="retry-privacy" class="text-button" type="button" hidden>Actualizar aviso</button>
+                    </div>
+                    <div class="challenge-box">
+                        <div id="challenge"></div>
+                        <p id="challenge-status" role="status"></p>
+                        <button type="button" class="text-button" id="retry-challenge" hidden>Renovar verificación</button>
+                    </div>
+                </div>
+                <p class="step-error" id="step-error" role="alert"></p>
+                <p class="sr-only" id="send-status" role="status"></p>
+                <div class="wizard-actions">
+                    <button class="button secondary" id="previous-step" type="button" hidden><i data-lucide="arrow-left" aria-hidden="true"></i>Anterior</button>
+                    <button class="button primary" id="continue-step" type="submit"><span>Continuar</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </form>
+            <div class="receipt" id="receipt" hidden>
+                <div class="receipt-icon"><i data-lucide="badge-check" aria-hidden="true"></i></div>
+                <h2 id="receipt-title" tabindex="-1">Solicitud recibida, pendiente de confirmación</h2>
+                <p>El equipo de ISM revisará tu solicitud.</p>
+                <p class="receipt-id" id="receipt-id"></p>
+                <a class="button primary" href="/">Volver al inicio <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <noscript><p class="initial-status">Activa JavaScript para consultar y solicitar un horario.</p></noscript>
+        </section>
+    </main>
+    <footer class="frame footer"><span>ISM Developer Studio</span><a href="/privacidad.html">Política de privacidad</a></footer>
+</body>
+</html>

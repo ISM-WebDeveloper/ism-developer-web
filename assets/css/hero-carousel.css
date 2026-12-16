@@ -5,9 +5,9 @@
 }
 
 [data-hero-carousel] {
-    --hero-fade-duration: 6.5s;
-    --hero-copy-duration: 800ms;
-    --hero-copy-delay: 3.25s;
+    --hero-fade-duration: 450ms;
+    --hero-copy-duration: 200ms;
+    --hero-copy-delay: 180ms;
 }
 
 [data-hero-ready] [data-hero-slide] {
@@ -352,10 +352,9 @@
     .hero-carousel-dots button { width: 28px; }
 }
 
-[data-hero-carousel][data-hero-reduced-motion] {
-    --hero-fade-duration: 1.6s;
-    --hero-copy-duration: 360ms;
-    --hero-copy-delay: 800ms;
+[data-hero-carousel][data-hero-reduced-motion],
+.motion-reduced [data-hero-carousel] {
+    --hero-fade-duration: 0ms;
+    --hero-copy-duration: 0ms;
+    --hero-copy-delay: 0ms;
 }
-
-.motion-reduced [data-hero-carousel] { --hero-fade-duration: 0ms; }

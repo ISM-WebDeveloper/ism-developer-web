@@ -50,7 +50,7 @@ for (const name of js) {
 }
 
 let html = fs.readFileSync(path.join(root, "src/index.home.html"), "utf8");
-const cssVersions = { "hero-carousel": "1.5.9", portal: "3.0.42" };
+const cssVersions = { "hero-carousel": "1.5.10", portal: "3.0.42" };
 for (const name of css) {
     const version = cssVersions[name] ?? "3.0.41";
     html = html.replace(
