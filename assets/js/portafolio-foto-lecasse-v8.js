@@ -632,7 +632,7 @@ const projects = [
     status: "Publicado",
     accent: "#6caeff",
     accentRgb: "108, 174, 255",
-    url: "https://maciel-gumera-assureseller.vercel.app/es",
+    url: "https://macielgumera.com/es",
     externalLabel: "Visitar sitio web",
     summary: "ISM desarrolló un sitio web en francés, inglés y español para que Maciel Gumera pueda presentar sus servicios de asesoría en seguros en Québec y facilitar el contacto directo.",
     metrics: [

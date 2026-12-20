@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Revisión de diseño · ISM Developer</title>
+  <style>
+    @font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2');font-weight:200 800}
+    *{box-sizing:border-box}
+    body{font:650 14px Manrope,sans-serif;background:#dbe5ee;margin:0;color:#0c2038;height:100vh;height:100dvh;display:flex;flex-direction:column}
+    header{padding:12px 20px;display:flex;align-items:center;gap:12px;background:white;flex-wrap:wrap;border-bottom:1px solid #b8c8d5}
+    strong{margin-right:auto;font-size:16px;letter-spacing:-.03em}
+    strong span{color:#00799e}
+    button,select,a{font:inherit;color:inherit;cursor:pointer;border:1px solid #bbcbd6;border-radius:8px;background:white;padding:8px 12px;text-decoration:none}
+    button[aria-pressed=true]{background:#0b253a;color:white;border-color:#0b253a}
+    a:hover,button:hover,select:hover{border-color:#00799e}
+    main{display:grid;place-items:center;flex:1;min-height:0}
+    iframe{border:0;background:white;width:100%;height:100%;display:block}
+    .phone{max-width:390px;border:0;max-height:844px;box-shadow:0 8px 30px #091a2f25}
+    @media(max-width:900px){header{gap:6px;padding:9px}strong{width:100%;font-size:14px}button,select,a{font-size:12px;padding:8px}select{max-width:40vw}}
+    @media(max-width:550px){button{display:none}select{max-width:59vw}strong{font-size:12px}a{margin-left:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <strong>ISM Developer <span> / Fase 2</span></strong>
+    <select aria-label="Ir a una vista">
+      <option value="inicio">Portada</option>
+      <option value="mapa">Mapa del sitio</option>
+      <option value="soluciones">Catálogo de soluciones</option>
+      <option value="solucion/project">Plataforma · ISM-PROJECT</option>
+      <option value="solucion/site">Sitio web · SiteFlow</option>
+      <option value="caso/proestakis">Caso · Proestakis</option>
+      <option value="caso/badiasalud">Caso · BadiaSalud</option>
+      <option value="caso/maige">Caso · Maige Palace</option>
+      <option value="solucion/meet">Piloto · MeetFlow</option>
+      <option value="portafolio">Portafolio</option>
+      <option value="servicios">Servicios</option>
+      <option value="proceso">Proceso</option>
+      <option value="evaluar">Orientación</option>
+      <option value="cotizar">Cotización</option>
+      <option value="portal">Portal</option>
+      <option value="contacto">Contacto</option>
+    </select>
+    <button aria-pressed="true">Ancho completo</button>
+    <button aria-pressed="false">Móvil · 390 px</button>
+    <a href="index.html" target="_blank" rel="noopener">Abrir sitio ↗</a>
+  </header>
+  <main><iframe title="Prototipo navegable de ISM" src="index.html"></iframe></main>
+  <script>
+    const frame=document.querySelector('iframe'),picker=document.querySelector('select');
+    const buttons=document.querySelectorAll('button');
+    buttons.forEach((button,i)=>button.onclick=()=>{
+      frame.classList.toggle('phone',i===1);
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    });
+    picker.onchange=()=>{frame.src='index.html#'+picker.value};
+    window.addEventListener('message',event=>{
+      if(event.source!==frame.contentWindow||typeof event.data?.ismView!=='string')return;
+      const view=event.data.ismView;
+      if(!/^[a-z]+(\/[a-z]+)?$/.test(view))return;
+      if(!Array.from(picker.options).some(o=>o.value===view)){
+        picker.add(new Option(event.data.title,view));
+      }
+      picker.value=view;
+      document.querySelector('header a').href='index.html#'+view;
+    });
+  </script>
+</body>
+</html>
