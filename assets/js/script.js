@@ -1048,9 +1048,8 @@ if (capabilities && capabilityPanel) {
     }
   }
 
-  function openCapability(card, chosen) {
+  function openCapability(card, catalog = false) {
     const service = services[card.dataset.service];
-    const catalog = chosen !== undefined;
     const title = card.querySelector(".service-showcase-title").textContent.trim();
     if (expansion) {
       expansion.onfinish = null;
@@ -1073,14 +1072,10 @@ if (capabilities && capabilityPanel) {
       : service.message;
     configure.href = "configurador/?servicio=" + card.dataset.service;
     configure.dataset.serviceName = configure.dataset.trackLabel = title;
-    const family = chosen && links.get(chosen).parentElement;
     const heading = capabilityPanel.querySelector(".cap-systems h3");
-    heading.textContent = family
-      ? family.querySelector("b").textContent : catalog ? "Todas las soluciones" : service.heading;
+    heading.textContent = catalog ? "Todas las soluciones" : service.heading;
     if (!catalog && service.codes) heading.append(categoryLabel(service.codes));
-    const examples = !catalog ? service.examples : family
-      ? [...family.querySelectorAll("[data-solution]")].map(link => ({ id: link.dataset.solution }))
-      : Object.keys(systems).map(id => ({ id }));
+    const examples = catalog ? Object.keys(systems).map(id => ({ id })) : service.examples;
     list.classList.toggle("is-focused", examples.length <= 3);
     list.replaceChildren(...examples.map(example => {
       const item = document.createElement("li");
@@ -1089,13 +1084,19 @@ if (capabilities && capabilityPanel) {
       if (!link) icon.dataset.lucide = example.icon;
       icon.setAttribute("aria-hidden", "true");
       const name = document.createElement("strong");
-      name.textContent = link ? link.textContent.trim() : example.name;
+      if (link) {
+        const detail = document.createElement("a");
+        detail.href = link.href;
+        detail.textContent = link.textContent.trim();
+        name.append(detail);
+      } else {
+        name.textContent = example.name;
+      }
       item.append(icon, name);
       if (link) item.append(categoryLabel(systems[example.id][0]));
       const summary = document.createElement("span");
       summary.textContent = example.text || systems[example.id][1];
       item.append(summary);
-      if (chosen && example.id === chosen) item.classList.add("is-chosen");
       return item;
     }));
     window.lucide?.createIcons();
@@ -1154,7 +1155,7 @@ if (capabilities && capabilityPanel) {
   });
   document.querySelectorAll('a[href="#servicios"]').forEach(link => {
     link.addEventListener("click", () => {
-      if (link.hasAttribute("data-solution")) openCapability(grid.querySelector("[data-service]"), link.dataset.solution);
+      if (link.hasAttribute("data-solution")) openCapability(grid.querySelector("[data-service]"), true);
       else closeCapability(false);
     });
   });

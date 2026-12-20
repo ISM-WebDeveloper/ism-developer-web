@@ -1,0 +1,60 @@
+/* Fichas de soluciones ISM */
+:root{color-scheme:dark;--aqua:#43d4ff;--line:#213c51;--muted:#bdd0e2}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,ol{margin:0}
+body{background:#06111e;color:#f5faff;font:16px/1.55 Manrope,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}
+.skip-link{position:fixed;top:0;left:16px;z-index:99999;padding:10px 18px;background:#123453;transform:translateY(-110%)}
+.skip-link:focus{transform:none}
+main{background:radial-gradient(ellipse at 87% 18%,#0a3554,transparent 47%)}
+.sheet{width:min(1180px,90%);margin:auto}
+.breadcrumb,.actions,.related,footer .sheet{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.breadcrumb{padding-top:27px;color:var(--muted);font-size:14px}
+.breadcrumb a,.actions a,.related a,.scope a{display:inline-flex;align-items:center;gap:10px;font-weight:700}
+.sheet a:hover{color:var(--aqua)}
+.sheet svg{width:18px;height:18px;flex:none}
+.overview{display:grid;grid-template-columns:1fr 1.04fr;gap:5%;align-items:center;padding:clamp(38px,5vw,72px) 0}
+.overview>div,.overview figure{min-width:0}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
+h1{font-size:clamp(38px,4.45vw,62px);letter-spacing:-.05em;line-height:1.06;margin:16px 0 12px}
+h1 span{color:var(--aqua)}
+.tagline{font-size:clamp(21px,2vw,28px);font-weight:650;letter-spacing:-.025em;line-height:1.2;text-wrap:balance}
+.lead{font-size:clamp(16px,1.36vw,19px);color:var(--muted);margin-top:20px}
+.actions{margin-top:30px;gap:12px}
+.actions a{padding:13px 18px;border:1px solid #38617c;border-radius:9px;font-size:14px}
+.actions .primary{color:#031c2c;background:var(--aqua);border-color:transparent}
+.actions .primary:hover{color:#031c2c;background:#8ae6ff}
+figure{background:#0a1d31;border:1px solid #35617c;border-radius:18px;overflow:hidden;box-shadow:0 22px 60px #01081566}
+figure img{display:block;width:100%;height:auto}
+figcaption{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:15px 19px;color:var(--muted);font-size:13px}
+figcaption strong{color:var(--aqua);white-space:nowrap}
+.features{padding:42px 0 35px;border-top:1px solid var(--line)}
+h2{font-size:clamp(25px,2.4vw,34px);line-height:1.17;letter-spacing:-.035em}
+.features>p{color:var(--muted);margin:10px 0 30px;max-width:78ch}
+.features ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:0}
+.features li{border-top:1px solid #305069;padding-top:17px}
+.features li span{display:block;color:var(--aqua);font-size:14px;font-weight:750;letter-spacing:.08em;margin-bottom:7px}
+.scope{background:#0b2135;border-left:3px solid var(--aqua);padding:23px 28px;border-radius:0 12px 12px 0}
+.scope h2,.related h2{font-size:20px}
+.scope p{color:var(--muted);margin:9px 0}
+.scope a,.related a{font-size:15px;color:var(--aqua)}
+.scope a:hover,.related a:hover{text-decoration:underline}
+.related{gap:18px 30px;padding:40px 0 58px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+footer p{margin-right:auto}
+@media(max-width:930px){
+ .sheet{max-width:700px}
+ .overview{grid-template-columns:1fr;gap:32px}
+ .features ol{grid-template-columns:1fr;gap:16px}
+ .features li{display:flex;gap:16px}
+ .related h2{width:100%}
+}
+@media(max-width:560px){
+ h1{font-size:clamp(29px,8.7vw,44px)}
+ .actions a{justify-content:center;width:100%;min-height:48px}
+ .scope{padding:20px}
+ figcaption{flex-wrap:wrap;gap:6px}
+ .related{flex-direction:column;align-items:start;padding:32px 0}
+ footer p{width:100%}
+}

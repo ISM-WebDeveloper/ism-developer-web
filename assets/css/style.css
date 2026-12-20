@@ -691,7 +691,8 @@ html{scroll-padding-top:var(--section-anchor-offset)}.header[id],main > section[
 .cap-systems small{color:#096185;background:#e0f2fb;border-radius:6px;padding:4px 7px;font-size:11px;font-weight:750}
 .cap-systems h3 small{display:inline-block;margin:5px 0 0 12px;vertical-align:middle;letter-spacing:.02em;white-space:nowrap}
 .cap-systems li span{grid-column:2/-1;color:#455b73;font-size:clamp(13px,1vw,15px);line-height:1.4}
-.cap-systems .is-chosen{background:#def4ff;border-color:#0094c4;box-shadow:0 0 0 6px #def4ff;border-radius:6px}
+.cap-systems strong a{color:inherit;text-decoration:underline;text-decoration-color:#84bcd4;text-underline-offset:4px}
+.cap-systems strong a:is(:hover,:focus-visible){color:#006c98;text-decoration-color:currentColor}
 .cap-systems .is-focused{grid-template-columns:1fr;align-content:stretch}
 .is-focused li{align-content:center;row-gap:8px}
 .is-focused strong:nth-last-child(2){grid-column:2/-1}
