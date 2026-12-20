@@ -3,6 +3,8 @@ import path from 'node:path';
 
 const root = process.cwd();
 const pages = [
+  ...['empresa.html','cotizar.html','orientacion.html','portal.html','mapa.html'].map(file=>({file,skip:true})),
+  ...['catalogo','casos'].flatMap(dir=>fs.readdirSync(path.join(root,dir)).filter(f=>f.endsWith('.html')).map(f=>({file:dir+'/'+f,skip:true}))),
   { file: 'index.html', skip: true },
   { file: 'portafolio.html', skip: true },
   { file: 'privacidad.html', skip: true },
@@ -142,7 +144,7 @@ if (!/id="serviceConfiguratorDialog"[\s\S]*?aria-modal="true"/i.test(indexHtml))
   errors.push('index.html: el diálogo de servicios no declara aria-modal="true".');
 }
 if (!/role="tablist"/i.test(indexHtml) || !/role="tabpanel"/i.test(indexHtml)) {
-  errors.push('index.html: el selector de proyectos no expone patrón tablist/tabpanel.');
+  errors.push('index.html: el selector de portadas no expone patrón tablist/tabpanel.');
 }
 
 const portfolioHtml = read('portafolio.html');

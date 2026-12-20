@@ -1,0 +1,4 @@
+.company-nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:28px 6%;background:#060f1b;color:white;font:600 15px/1.5 system-ui,sans-serif}
+.company-nav h1{font-size:clamp(21px,2.6vw,36px)}
+.company-nav a,.company-nav button{color:#41d5ff;font:inherit;border:none;background:none;cursor:pointer}
+.company-nav a:hover,.company-nav button:hover{text-decoration:underline}

@@ -1,4 +1,5 @@
-// Datos de muestra del prototipo. No modifica el cotizador ni el catálogo publicado.
+// Contenido comercial compartido por el visor y las páginas públicas.
+const recurso = path => globalThis.archivosISM?.[path] ?? path;
 const familias = [
   ['gestion','Gestión y proyectos','layers'],
   ['stock','Inventarios','boxes'],
@@ -109,31 +110,31 @@ const soluciones = {
 
 // La primera relación determina la acción principal de cada caso.
 const casos = {
-  proestakis:{nombre:'Constructora Proestakis',marca:'grupo-proestakis',rubro:'Construcción',sol:['site'],foto:'proestakis-web-principal',otra:'proestakis-web-renovacion',
+  proestakis:{proyecto:'constructora-proestakis',nombre:'Constructora Proestakis',marca:'grupo-proestakis',rubro:'Construcción',sol:['site'],foto:'proestakis-web-principal',otra:'proestakis-web-renovacion',
     titulo:'De la idea de una ampliación a la solicitud de obra',
     texto:'Una familia en Antofagasta puede explorar servicios, revisar la cobertura y describir la obra que quiere realizar.',
     resultado:'El formulario organiza el servicio, la comuna y los antecedentes antes de abrir WhatsApp. La constructora prepara el presupuesto después de revisar la consulta.',
     url:'https://constructora-proestakis.vercel.app/'},
-  badiasalud:{nombre:'BadiaSalud',marca:'badia-salud',rubro:'Salud a domicilio',sol:['care','site','booking'],foto:'badia-nurse-shield-sitio',otra:'badia-nurse-shield-procedimientos-javier',
+  badiasalud:{proyecto:'badiasalud',nombre:'BadiaSalud',marca:'badia-salud',rubro:'Salud a domicilio',sol:['care','site','booking'],foto:'badia-nurse-shield-sitio',otra:'badia-nurse-shield-procedimientos-javier',
     titulo:'De la consulta a la reserva de atención a domicilio',
     texto:'El paciente puede revisar los procedimientos y la cobertura antes de solicitar una atención de enfermería.',
     resultado:'La web explica el servicio. CareOps organiza prestaciones, comunas y agenda. BookingFlow es la alternativa para reservas generales fuera de salud. La agenda se considera una sola vez.',
     url:'https://www.badiasalud.cl/'},
-  maige:{nombre:'Maige Palace',marca:'maig-palace',rubro:'Joyería',sol:['commerce','site'],foto:'maige-palace-inicio-escena',otra:'maige-palace-categorias-escena',
+  maige:{proyecto:'maige-palace',miniatura:'maige-palace-categorias-escena',nombre:'Maige Palace',marca:'maig-palace',rubro:'Joyería',sol:['commerce','site'],foto:'maige-palace-inicio-escena',otra:'maige-palace-categorias-escena',
     titulo:'Una vitrina de joyería con atención por WhatsApp',
     texto:'La marca presenta sus colecciones de aros y anillos y explica cómo consultar por una pieza.',
     resultado:'CommerceFlow gestiona la colección. La presentación de marca comparte la misma portada. La tienda confirma el pago y la entrega. Las imágenes corresponden al proyecto. La colección en vivo está pendiente de revalidación.'},
-  lecasse:{nombre:'Lecasse IT Services',marca:'lecasse',rubro:'Tecnología',sol:['site'],foto:'lecasse-oficina-infraestructura',otra:'lecasse-servidores-software',
+  lecasse:{proyecto:'lecasse-it-services',nombre:'Lecasse IT Services',marca:'lecasse',rubro:'Tecnología',sol:['site'],foto:'lecasse-oficina-infraestructura',otra:'lecasse-servidores-software',
     titulo:'Servicios técnicos organizados por necesidad',
     texto:'Una empresa puede consultar soluciones de infraestructura, respaldo, nube y seguridad en un mismo sitio.',
     resultado:'Los accesos por especialidad conducen a información técnica y a un formulario para solicitar asesoría.',
     url:'https://www.lecasse.cl/'},
-  maciel:{nombre:'Maciel Gumera',marca:'maciel-gumera',rubro:'Seguros y asesoría',sol:['site'],foto:'maciel-gumera-inicio-escena',otra:'maciel-gumera-servicios-escena',
+  maciel:{proyecto:'maciel-gumera',nombre:'Maciel Gumera',marca:'maciel-gumera',rubro:'Seguros y asesoría',sol:['site'],foto:'maciel-gumera-inicio-escena',otra:'maciel-gumera-servicios-escena',
     titulo:'Asesoría en seguros para tres públicos en Québec',
     texto:'El sitio presenta seguros de vida, seguros de viaje y ahorro en francés, inglés y español.',
     resultado:'El visitante puede elegir idioma, revisar los requisitos de un servicio y contactar a la asesora. La traducción se dimensiona por separado.',
     url:'https://macielgumera.com/es'},
-  siempre:{nombre:'Siempre Contigo',marca:'siempre-contigo',rubro:'Cuidado y acompañamiento',sol:['site'],foto:'siempre-contigo-inicio-escena',otra:'siempre-contigo-contacto-escena',
+  siempre:{proyecto:'siempre-contigo',nombre:'Siempre Contigo',marca:'siempre-contigo',rubro:'Cuidado y acompañamiento',sol:['site'],foto:'siempre-contigo-inicio-escena',otra:'siempre-contigo-contacto-escena',
     titulo:'Una forma cercana de solicitar acompañamiento',
     texto:'Las familias pueden conocer los servicios y elegir el canal que les resulte más cómodo.',
     resultado:'La web facilita el contacto directo por WhatsApp y permite preparar una consulta por correo. El correo corporativo se configuró como servicio complementario.',

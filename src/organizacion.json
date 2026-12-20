@@ -1,0 +1,62 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.ismdeveloper.cl/#website",
+      "url": "https://www.ismdeveloper.cl/",
+      "name": "ISM Developer",
+      "inLanguage": "es-CL",
+      "publisher": {
+        "@id": "https://www.ismdeveloper.cl/#business"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.ismdeveloper.cl/#business",
+      "name": "ISM Developer",
+      "url": "https://www.ismdeveloper.cl/",
+      "logo": "https://www.ismdeveloper.cl/assets/img/logo-completo.svg",
+      "image": "https://www.ismdeveloper.cl/assets/img/og-ism-developer.jpg",
+      "description": "Desarrollo web, software y soluciones digitales para pymes y empresas en Antofagasta y Chile.",
+      "email": "contacto@ismdeveloper.cl",
+      "telephone": "+56968374821",
+      "founder": {
+        "@id": "https://www.ismdeveloper.cl/#ignacio"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Antofagasta",
+        "addressRegion": "Antofagasta",
+        "addressCountry": "CL"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Antofagasta"
+        },
+        {
+          "@type": "Country",
+          "name": "Chile"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/imcodedeveloper/",
+        "https://web.facebook.com/ignacioandres.sepulvedamardones?locale=es_LA"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.ismdeveloper.cl/#ignacio",
+      "name": "Ignacio Andrés Sepúlveda Mardones",
+      "givenName": "Ignacio Andrés",
+      "familyName": "Sepúlveda Mardones",
+      "url": "https://www.ismdeveloper.cl/empresa.html#sobre-mi",
+      "jobTitle": "Fundador y desarrollador de soluciones digitales",
+      "worksFor": {
+        "@id": "https://www.ismdeveloper.cl/#business"
+      },
+      "email": "contacto@ismdeveloper.cl"
+    }
+  ]
+}

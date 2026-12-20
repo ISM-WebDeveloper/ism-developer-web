@@ -1,7 +1,7 @@
 # Roadmap de evolución comercial de ISM Developer Studio SpA
 
 **Fecha de referencia** · 19 de diciembre de 2026  
-**Estado** · Fase 1 cerrada. Fase 2 con [propuesta de arquitectura y diseño](FASE_02_ARQUITECTURA_Y_DISENO_ISM.md) y [prototipo navegable para revisión](../src/fase-2/revision.html). Pendiente de aprobación visual y comercial.  
+**Estado** · Fase 1 cerrada. Fase 2 con [propuesta de arquitectura y diseño](FASE_02_ARQUITECTURA_Y_DISENO_ISM.md) y [prototipo navegable para revisión](../src/fase-2/revision.html). Integración preparada en la [portada principal](../index.html), pendiente de publicación por Git.
 **Alcance:** sitio comercial, identidad de productos, portafolio, diagnóstico y cotización.
 
 ## 1. Objetivo
@@ -16,7 +16,7 @@ El recorrido comercial debe conectar el objetivo del prospecto con una solución
 |---|---|---|---|
 | 0. Diagnóstico | Revisar la web, sus productos, casos y canales comerciales. | Inventario del sitio y dirección estratégica. | Diagnóstico aceptado. Completada. |
 | 1. Catálogo maestro | Definir nombres, funciones, límites y casos. | [Diez diagnósticos y presentaciones](CATALOGO_MAESTRO_ISM_FASE_01.md#7-cierre-de-la-fase-1), veinte clasificaciones y contrato conceptual. | Completada el 19 de diciembre de 2026. La disponibilidad y las condiciones de publicación se validan por solución. |
-| 2. Arquitectura y diseño | Diseñar navegación, familias, fichas y portada. | [Mapa](../src/fase-2/index.html#mapa), [visor móvil y escritorio](../src/fase-2/revision.html) y [criterios de revisión](FASE_02_ARQUITECTURA_Y_DISENO_ISM.md#6-alcance-y-criterios-de-revisión). | Prototipo preparado y probado. Falta aprobar el diseño y los recorridos antes de la fase 3. |
+| 2. Arquitectura y diseño | Diseñar navegación, familias, fichas y portada. | [Mapa](../src/fase-2/index.html#mapa), [visor móvil y escritorio](../src/fase-2/revision.html) y [criterios de revisión](FASE_02_ARQUITECTURA_Y_DISENO_ISM.md#6-alcance-y-criterios-de-revisión). | Portada, navegación, catálogo y casos integrados y probados localmente. Publicación a cargo del titular del repositorio. |
 | 3. Catálogo compartido | Implementar una fuente de datos común para el sitio, portafolio y configurador. | Registro de productos, categorías, alias, capacidades y relaciones. | El catálogo se distribuye a cada interfaz con identificadores y enlaces consistentes. |
 | 4. Portafolio y comunicación | Integrar familias, fichas, casos, capturas y textos institucionales. | Secciones públicas, fichas de productos y casos relacionados. | Cada función publicada dispone de evidencia o de un estado de desarrollo explícito. |
 | 5. Diagnóstico y cotización | Ampliar la Guía Web hacia un diagnóstico empresarial y conectar sus resultados al cotizador. | Preguntas por proceso, reglas de recomendación, contexto de producto y resumen en UF. | El prospecto puede pasar de la necesidad a una solicitud con alcance y precio coherentes. |
