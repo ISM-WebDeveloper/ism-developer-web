@@ -1,124 +1,6 @@
-/* The first slide stays in flow and determines the header height. */
-[data-hero-slide][hidden],
-[data-hero-controls][hidden] {
-    display: none;
-}
-
-[data-hero-carousel] {
-    --hero-fade-duration: 450ms;
-    --hero-copy-duration: 200ms;
-    --hero-copy-delay: 180ms;
-}
-
-[data-hero-ready] [data-hero-slide] {
-    transition: background-color var(--hero-fade-duration) ease-in-out, visibility 0s;
-}
-
-[data-hero-ready] [data-hero-slide][aria-hidden="true"] {
-    background-color: transparent;
-    visibility: hidden;
-    pointer-events: none;
-    transition-delay: 0s, var(--hero-fade-duration);
-}
-
-[data-hero-ready] [data-hero-slide] > :is(.hero-portrait, .hero-benefit-media, .hero-growth-media) {
-    transition: opacity var(--hero-fade-duration) ease-in-out;
-}
-
-[data-hero-ready] [data-hero-slide] > :is(.hero-content, .hero-benefit-list, .hero-growth-panel) {
-    transition: opacity var(--hero-copy-duration) ease-in-out var(--hero-copy-delay);
-}
-
-[data-hero-ready] [data-hero-slide][aria-hidden="true"] > * {
-    opacity: 0;
-    transition-delay: 0s;
-}
-
-.hero-benefit-slide {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    align-content: center;
-    padding: 112px 7% 64px;
-    background: #08182a;
-}
-
-.hero-benefit-media {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.hero-benefit-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.hero-benefit-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #061220 0%, #061220e8 28%, #06122080 52%, transparent 73%),
-                linear-gradient(0deg, #061220b8, transparent 30%);
-}
-
-.hero-benefit-slide .hero-benefit-copy {
-    width: min(100%, 620px);
-    max-width: 55vw;
-    padding: 0;
-}
-
-.hero-benefit-copy h2 {
-    margin-bottom: 20px;
-    color: #f8fafc;
-    font-size: clamp(32px, 3.05vw, 42px);
-    line-height: 1.18;
-}
-
-:is(.hero-benefit-copy h2, .hero-growth-panel h2, .hero-growth-panel-end h3) span { display: block; }
-:is(.hero-benefit-copy h2, .hero-growth-panel h2, .hero-growth-panel-end h3) span:last-child {
-    color: #38bdf8;
-    text-shadow: 0 0 34px #38bdf873;
-}
-
-.hero-benefit-copy .hero-text {
-    max-width: 44ch;
-    animation: none;
-    opacity: 1;
-    text-align: start;
-    transform: none;
-}
-
-.hero-benefit-actions {
-    max-width: 100%;
-    margin-top: 20px;
-    transform: none;
-}
-
-.hero-benefit-list {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-}
-
-.hero-benefit-list li,
-.hero-human .hero-trust-card {
-    width: auto;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px 6px 8px;
-    border-radius: 999px;
-}
-
-.hero-benefit-list li,
-.hero-human .hero-trust-card,
+/* Solo la portada. El menú y las secciones inferiores mantienen sus estilos originales. */
+@font-face{font-family:ManropeHero;src:url(../fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+#inicio.header{--nav:112px;min-height:0;padding:var(--nav) 0 0;background:#040d17}
 .nav-guide-cta {
     border: 1px solid #7dd3fc40;
     background: linear-gradient(155deg, #17324af2, #0a1b2de8 75%);
@@ -128,9 +10,6 @@
     font-weight: 800;
     backdrop-filter: blur(8px);
 }
-
-.hero-benefit-list :is(i, svg),
-.hero-human .hero-trust-card :is(i, svg),
 .nav-guide-cta :is(i, svg) {
     width: 23px;
     height: 23px;
@@ -142,219 +21,157 @@
     color: #a5e8ff;
 }
 
-.hero-growth-slide {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 26%));
-    justify-content: space-between;
-    align-content: center;
-    padding: 126px 5% 72px;
-    background: #08182a;
+#destacados{--aqua:#41d5ff;--wrap:min(88%,1260px);--body:#bfd0df;color:white;font:500 16px/1.55 ManropeHero,"Segoe UI",Arial,sans-serif}
+#destacados :is(h1,h2,h3){line-height:1.14;font-weight:800;text-wrap:balance;letter-spacing:-.045em}
+#destacados .heroInside{width:var(--wrap);margin-inline:auto}
+#destacados .eyebrow{display:flex;align-items:center;text-transform:uppercase;gap:12px;font-size:12px;line-height:1.5;letter-spacing:.15em;color:var(--aqua);font-weight:800;margin-bottom:24px}
+#destacados .eyebrow:before{content:"";width:32px;height:2px;background:var(--aqua)}
+#destacados .slider,#destacados .actions{display:flex;align-items:center}
+#destacados .actions{gap:14px;margin-top:32px;flex-wrap:wrap}
+#destacados .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;gap:19px;border:1px solid transparent;padding:13px 23px;border-radius:9px;line-height:1.35;font-size:15px;font-weight:800;letter-spacing:-.01em;transition:transform .2s,background .2s}
+#destacados .primary{background:var(--aqua);color:#04192a}
+#destacados .primary:hover{background:#79e4ff;transform:translateY(-2px)}
+#destacados .ghost{border-color:#8296a86e;color:white;background:#0a1a2966}
+#destacados .ghost:hover{background:#10304b;border-color:var(--aqua)}
+#destacados .meter button{border:0;background:none;cursor:pointer}
+#destacados svg{flex:none;vertical-align:middle}
+#destacados{position:relative;isolation:isolate;display:grid;grid-template-columns:100%;overflow:hidden;background:#040d17;touch-action:pan-y pinch-zoom}
+#destacados .portada{position:relative;isolation:isolate;grid-area:1/1;background:#08182a;display:grid;grid-template-columns:100%;min-height:min(clamp(539px,43.6vw,670px),var(--alto-disponible))}
+#destacados .portada[inert]{opacity:0;visibility:hidden;pointer-events:none}
+#destacados .gestion{background:#040d17}
+#destacados .panorama,#destacados .escena,#destacados .pizarra{position:absolute;inset:0;z-index:-1;overflow:hidden}
+#destacados .panorama img{width:79%;height:100%;object-fit:cover;object-position:center 43%;margin-left:auto}
+#destacados .panorama:after,#destacados .escena:after,#destacados .pizarra:after{position:absolute;content:"";inset:0}
+#destacados .panorama:after{background:linear-gradient(90deg,#040d17 0%,#040d17 22%,rgba(4,13,23,.91) 34%,rgba(4,13,23,.55) 49%,transparent 69%),linear-gradient(0deg,#040d1780,transparent 28%)}
+#destacados .heroInside{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(46px,4.5vw,78px) 0 116px}
+#destacados h1{font-size:clamp(56px,5.16vw,80px);line-height:1.06;letter-spacing:-.055em;margin:0;max-width:100%}
+#destacados em{color:var(--aqua);font-style:normal}
+#destacados .pitch p{max-width:min(47vw,600px);font-size:clamp(18px,1.32vw,21px);font-weight:500;line-height:1.65;color:#ccdae7;margin-top:23px;text-wrap:pretty}
+#destacados .beneficios{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0}
+#destacados .heroInside .beneficios{position:absolute;bottom:clamp(28px,3vw,52px);left:0}
+#destacados .beneficios li{display:flex;align-items:center;padding:6px 13px 6px 8px;gap:8px;border-radius:999px;border:1px solid #7dd3fc40;background:linear-gradient(155deg,#17324af2,#0a1b2df2 75%);box-shadow:0 5px 12px #02081066,inset 0 1px 0 #c8eeff17;color:#e4f1fb;font-size:clamp(12px,.93vw,15px);line-height:1.35;font-weight:800}
+#destacados .beneficios svg{width:clamp(24px,1.78vw,30px);height:auto;aspect-ratio:1;padding:3px;border:1px solid #7dd3fc38;border-radius:50%;background:#38bdf81a;color:#a5e8ff}
+#destacados .escena{right:40%;bottom:8%}
+#destacados .escena img{position:absolute;right:0;width:100%;height:100%;object-fit:cover;object-position:center 58%}
+#destacados .tiempo .escena img{max-width:none;width:150%;object-position:87% 12%}
+#destacados .escena:after{background:linear-gradient(90deg,transparent 72%,#08182a66 88%,#08182a),linear-gradient(0deg,#08182a,transparent 18%)}
+#destacados :is(.tiempo,.web) .heroInside{align-items:flex-end;padding-block:80px}
+#destacados :is(.tiempo,.web) .pitch{text-align:right;width:min(37vw,610px)}
+#destacados :is(.tiempo,.web) .beneficios{width:55%;justify-content:space-between}
+#destacados .pitch h2{font-size:clamp(30px,3.55vw,59px);line-height:1.16;letter-spacing:-.036em}
+#destacados .pitch h2+p{margin-left:auto;max-width:46ch}
+#destacados h2 em,#destacados h3 em{color:#38bdf8;text-shadow:0 0 34px #38bdf847}
+#destacados .pitch h2~.actions{justify-content:flex-end;margin-top:24px}
+#destacados .tiempo .primary{background:#0ea5e9;color:white;font-size:clamp(15px,1.15vw,20px);gap:2em;padding-inline:1.6em}
+#destacados .tiempo .primary:hover{background:#0376b2}
+#destacados .datos{grid-template-columns:repeat(2,minmax(0,28%));grid-template-rows:auto auto auto;align-content:center;justify-content:space-between;padding:48px max(5%,calc(50% - 750px));column-gap:20px}
+#destacados .pizarra img{width:100%;height:100%;object-fit:cover;object-position:center top}
+#destacados .pizarra:after{--edge:32%;background:linear-gradient(90deg,#08182a 5%,#08182afa calc(var(--edge) - 6%),#08182ad9 var(--edge),transparent calc(var(--edge) + 8%) calc(92% - var(--edge)),#08182ad9 calc(100% - var(--edge)),#08182afa calc(106% - var(--edge)),#08182a 95%),linear-gradient(0deg,#08182a,transparent 25%)}
+#destacados .pizarra figcaption{position:absolute;z-index:1;bottom:24px;width:100%;text-align:center;font-size:12px;color:#dbeafe}
+#destacados .panelDatos{display:grid;grid-template-rows:subgrid;grid-row:1/4;justify-items:start}
+#destacados .panelDatos:last-child{text-align:right;justify-items:end}
+#destacados .panelDatos :is(h2,h3){font-size:clamp(20px,2.46vw,42px);line-height:1.16;letter-spacing:-.04em}
+#destacados .panelDatos p{font-size:clamp(15px,1.17vw,20px);line-height:1.55;color:#dbeafe;margin:18px 0 23px;max-width:35ch;text-wrap:balance}
+#destacados .panelDatos .beneficios{flex-direction:column;align-items:flex-start}
+#destacados .panelDatos:last-child .beneficios{align-items:flex-end}
+#destacados .slider{position:absolute;top:50%;right:clamp(1px,1.1vw,32px);transform:translateY(-50%)}
+#destacados .meter{display:flex;flex-direction:column}
+#destacados .meter button{width:40px;height:44px;display:grid;place-items:center;border-radius:5px}
+#destacados .meter button:after{content:"";height:34px;width:4px;background:#91aabc99;box-shadow:0 0 5px #06152180;border-radius:3px}
+#destacados .meter [aria-selected=true]:after,#destacados .meter button:hover:after{background:var(--aqua)}
+@media(min-width:761px){
+  #destacados{--alto-disponible:calc(100svh - var(--nav))}
+  #destacados .gestion .heroInside{padding-top:clamp(20px,20svh - 100px,min(4.5vw,78px))}
+  #destacados .gestion:after{content:"";position:absolute;inset:0 0 0 auto;width:7%;background:linear-gradient(90deg,transparent,#040d17ad);pointer-events:none}
 }
-
-.hero-growth-media {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
+@media(min-width:1500px){
+  #destacados .panorama img{width:min(80vw,1500px);margin-inline:auto 0;position:absolute;left:50%;transform:translateX(-34%);object-position:center 28%}
+  #destacados .panorama:after{background:linear-gradient(90deg,#040d17 0%,#040d17 calc(50% - 390px),#040d1799 48%,transparent 66%,transparent calc(50% + 700px),#040d17 calc(50% + 982px))}
 }
-
-.hero-growth-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
-.hero-growth-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, #08182a 2%, #08182af2 17%, transparent 37%, transparent 63%, #08182af2 83%, #08182a 98%),
-                linear-gradient(180deg, #08111f 0%, transparent 24%, transparent 70%, #08182a 100%);
+@media(max-width:1210px){
+  #destacados{--wrap:91%}
+  #destacados :is(.tiempo,.web) .beneficios{width:auto}
+  #destacados .slider{right:0}
+  #destacados :is(.tiempo,.web) .pitch{margin-right:1vw}
 }
-
-.hero-growth-media figcaption {
-    position: absolute;
-    z-index: 1;
-    inset: auto 0 57px;
-    color: #dbeafe;
-    text-align: center;
-    font-size: 11px;
+@media(max-width:1040px){
+  #inicio.header{--nav:109px}
+  #destacados .portada{min-height:min(510px,var(--alto-disponible))}
+  #destacados .datos{padding-inline:6%;grid-template-columns:repeat(2,31%)}
+  #destacados .pizarra:after{--edge:35%}
+  #destacados .pizarra img{height:calc(50vw - 4px);position:absolute;top:46%;transform:translateY(-50%);mask-image:linear-gradient(0deg,transparent,black 27% 83%,transparent)}
+  #destacados .tiempo .escena img{object-position:78% 15%}
+  #destacados .panelDatos :is(h2,h3){font-size:2.7vw}
+  #destacados .beneficios li{font-size:11px}
+  #destacados :is(.tiempo,.web) .heroInside{padding:56px 1.8% 118px}
+  #destacados .pitch h2{font-size:3.65vw}
+  #destacados h1{font-size:5.7vw}
+  #destacados .pitch p{font-size:17px;max-width:52vw}
+  #destacados .btn{font-size:14px;padding:13px 17px;gap:10px}
+  #destacados .panorama img{width:85%;object-position:55% center}
 }
-
-.hero-growth-panel { position: relative; z-index: 1; align-self: center; }
-.hero-growth-panel-end { grid-column: 2; text-align: right; }
-.hero-growth-panel h2 { font-size: clamp(27px, 2.4vw, 42px); line-height: 1.15; }
-.hero-growth-panel h3 { font-size: clamp(22px, 2.2vw, 34px); line-height: 1.2; }
-.hero-growth-panel p { margin: 14px 0 18px; color: #dbeafe; line-height: 1.55; }
-.hero-growth-panel-end p { max-width: 29ch; margin-inline-start: auto; }
-.hero-growth-panel-end .hero-benefit-list { justify-content: flex-end; }
-
-.hero-carousel-controls {
-    position: absolute;
-    z-index: 5;
-    inset: auto 0 8px;
-    width: fit-content;
-    margin-inline: auto;
-    color: #dbeafe;
+@media(min-width:761px) and (max-height:690px){
+  #destacados .panorama img{object-position:center 20%}
+  #destacados h1{font-size:min(5.16vw,11svh)}
+  #destacados .eyebrow{margin-bottom:16px}
+  #destacados .pitch p{margin-top:16px;line-height:1.5}
+  #destacados .pitch .actions{margin-top:20px}
+  #destacados .heroInside .beneficios{bottom:5svh}
+  #destacados .heroInside{padding-bottom:100px}
+  #destacados .pitch h2{font-size:min(3.55vw,8svh)}
+  #destacados :is(.tiempo,.web) .heroInside{padding-block:40px 70px}
 }
-
-.hero-carousel-controls button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
+@media(max-width:760px){
+  #inicio.header{--nav:104px}
+  #destacados{--wrap:89%}
+  #destacados .portada{min-height:0}
+  #destacados .heroInside{padding:36px 0 330px;justify-content:flex-start}
+  #destacados h1{font-size:clamp(30px,9.1vw,55px);line-height:1.09}
+  #destacados .eyebrow{font-size:10.5px;gap:9px;margin-bottom:17px}
+  #destacados .eyebrow:before{width:24px}
+  #destacados .pitch p{font-size:16px;max-width:495px;margin-top:17px;line-height:1.6}
+  #destacados .panorama{top:auto;height:calc(100% - 306px)}
+  #destacados .panorama img{width:100%;height:100%;object-position:68% 31%}
+  #destacados .panorama:after{background:linear-gradient(180deg,#040d17 0%,#040d1799 11%,transparent 34%,transparent 49%,#040d17 88%)}
+  #destacados .heroInside .beneficios,#destacados :is(.tiempo,.web) .beneficios{bottom:57px;width:100%;justify-content:center}
+  #destacados .beneficios{gap:6px}
+  #destacados .beneficios li{gap:5px;padding:4px 9px 4px 5px;font-size:clamp(10px,2.84vw,12px)}
+  #destacados .beneficios svg{width:21px}
+  #destacados .gestion .beneficios li:nth-child(2){order:1}
+  #destacados .escena{height:45%;width:100%;bottom:auto}
+  #destacados .escena:after{background:linear-gradient(0deg,#08182a 3%,#08182aca 13%,transparent 34%)}
+  #destacados .tiempo .escena img{width:148%;object-position:90% 20%}
+  #destacados :is(.tiempo,.web) .heroInside{padding:0 0 143px;justify-content:flex-end;align-items:center}
+  #destacados :is(.tiempo,.web) .pitch{width:100%;text-align:center;max-width:490px;margin:0}
+  #destacados .pitch h2{font-size:clamp(26px,8.3vw,42px)}
+  #destacados .pitch h2+p{margin:14px auto 0}
+  #destacados .pitch h2~.actions{display:flex;justify-content:center;margin-top:18px}
+  #destacados .pitch h2~.actions .btn{font-size:14px;padding-inline:18px;gap:16px}
+  #destacados .datos{grid-template-columns:100%;grid-template-rows:auto 1fr auto;gap:8px;padding:24px 5% 62px}
+  #destacados .panelDatos,#destacados .panelDatos:last-child{grid-row:auto;grid-template-rows:auto auto auto;justify-items:center;text-align:center}
+  #destacados .panelDatos :is(h2,h3){font-size:clamp(23px,6.6vw,32px)}
+  #destacados .panelDatos p{font-size:14px;line-height:1.42;margin:9px auto 12px;max-width:42ch}
+  #destacados .panelDatos .beneficios,#destacados .panelDatos:last-child .beneficios{align-items:center}
+  #destacados .pizarra{position:relative;min-height:clamp(123px,34vw,192px);margin-inline:-6%}
+  #destacados .pizarra img{position:absolute;object-position:center 25%}
+  #destacados .pizarra:after{background:linear-gradient(0deg,#08182a,transparent 45%,transparent 85%,#08182a)}
+  #destacados .pizarra figcaption{bottom:4px;font-size:10px}
+  #destacados .slider{top:auto;right:50%;bottom:5px;transform:translateX(50%)}
+  #destacados .meter{flex-direction:row}
+  #destacados .meter button{width:43px;height:44px}
+  #destacados .meter button:after{height:3px;width:35px}
+  #destacados .actions{margin-top:24px;gap:10px}
+  #destacados .btn{font-size:14px;min-height:48px;padding:12px 16px;gap:10px}
+  #destacados .actions{display:grid;grid-template-columns:1.15fr 1fr;max-width:450px}
+  #destacados .btn{padding-inline:7px;font-size:clamp(12px,3.34vw,14px);gap:6px;text-align:center}
+  #destacados .btn svg{width:17px}
 }
-
-.hero-carousel-controls svg {
-    width: 17px;
-    height: 17px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+@media(max-width:370px){
+ #destacados .heroInside{padding-top:31px}
+ #destacados .btn svg{display:none}
+ #destacados .btn{font-size:11.7px}
 }
-
-.hero-carousel-dots { display: flex; }
-.hero-carousel-dots button::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border: 1px solid #a4c4dc;
-    border-radius: 999px;
-}
-
-.hero-carousel-dots button[aria-current="true"]::before {
-    background: #7dd3fc;
-    border-color: #7dd3fc;
-}
-
-.hero-carousel-dots button:hover::before { border-color: #fff; }
-
-.hero-carousel-controls [data-hero-rotation] {
-    position: absolute;
-    top: 0;
-    left: 100%;
-    color: #dbeafe66;
-    border-radius: 6px;
-    transition: color 180ms ease;
-}
-
-.hero-carousel-controls [data-hero-rotation]:is(:hover, :focus-visible) {
-    color: #f1faff;
-}
-
-[data-hero-rotation][data-paused] .hero-carousel-pause,
-[data-hero-rotation]:not([data-paused]) .hero-carousel-play { display: none; }
-
-@media (min-width: 781px) {
-    .hero-growth-media { overflow: hidden; }
-    .hero-growth-media img {
-        object-position: center top;
-        transform: translateY(clamp(36px, 7.5svh, 60px));
-        mask-image: linear-gradient(180deg, transparent, black 10%);
-    }
-
-    .hero-benefit-slide {
-        justify-items: end;
-        padding-top: clamp(144px, 27svh, 210px);
-        padding-right: clamp(24px, 3vw, 64px);
-    }
-
-    .hero-benefit-slide .hero-benefit-copy {
-        max-width: clamp(325px, 35vw, 620px);
-        align-items: flex-end;
-        text-align: right;
-    }
-
-    .hero-benefit-copy .hero-text {
-        text-align: inherit;
-        text-align-last: auto;
-    }
-
-    .hero-benefit-slide > .hero-benefit-list {
-        position: absolute;
-        inset: auto auto 52px clamp(20px, 3vw, 56px);
-        width: min(50%, 680px);
-        justify-content: space-evenly;
-    }
-
-    .hero-benefit-media {
-        right: auto;
-        bottom: 88px;
-        width: 60%;
-        overflow: hidden;
-    }
-
-    .hero-benefit-media img {
-        position: absolute;
-        top: clamp(72px, 11svh, 104px);
-        right: 0;
-        width: 150%;
-        max-width: none;
-        height: auto;
-        mask-image: linear-gradient(180deg, transparent, black 9%, black 82%, transparent);
-    }
-
-    .hero-visibility-slide .hero-benefit-media { top: clamp(72px, 11svh, 104px); }
-    .hero-visibility-slide .hero-benefit-media img { inset: 0; width: 100%; height: 100%; object-position: center 58%; }
-
-    .hero-benefit-media::after {
-        background: linear-gradient(90deg, transparent 72%, #08182a66 88%, #08182a 100%),
-                    linear-gradient(0deg, #08182a, transparent 18%);
-    }
-}
-
-@media (max-width: 780px) {
-    .hero-growth-slide {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 14px;
-        padding: 108px 5% 56px;
-    }
-
-    .hero-growth-panel, .hero-growth-panel-end { grid-column: auto; text-align: center; }
-    .hero-growth-panel p { max-width: 42ch; margin: 7px auto 10px; font-size: 14px; }
-    .hero-growth-panel .hero-benefit-list { justify-content: center; }
-    .hero-growth-media { position: relative; width: min(100%, 560px); height: clamp(128px, 41vw, 220px); overflow: hidden; border-radius: 12px; }
-    .hero-growth-media::after { background: linear-gradient(0deg, #08182a, transparent 44%); }
-    .hero-growth-media figcaption { bottom: 5px; }
-
-    .hero-benefit-slide {
-        justify-items: center;
-        padding: clamp(244px, 42svh, 340px) 6% 62px;
-    }
-
-    .hero-benefit-media { top: 48px; bottom: auto; height: min(45%, 365px); }
-    .hero-benefit-media img { object-position: 90% 27%; }
-    .hero-benefit-media::after {
-        background: linear-gradient(180deg, #08182a 0%, transparent 24%, transparent 60%, #08182a 100%);
-    }
-
-    #inicio .hero-benefit-copy { max-width: 560px; }
-    .hero-benefit-copy h2 {
-        margin-bottom: 14px;
-        font-size: clamp(28px, 8.3vw, 36px);
-    }
-
-    .hero-benefit-slide > .hero-benefit-list { justify-content: center; margin-bottom: 18px; }
-    .hero-benefit-actions { margin-top: 14px; }
-}
-
-@media (max-width: 600px) {
-    .hero-benefit-slide { padding-top: clamp(208px, 34svh, 270px); }
-    .hero-benefit-media { top: 74px; height: min(37%, 259px); }
-    .hero-benefit-copy .hero-text { font-size: 15px; }
-}
-
-@media (max-width: 380px) {
-    .hero-carousel-dots button { width: 28px; }
-}
-
-[data-hero-carousel][data-hero-reduced-motion],
-.motion-reduced [data-hero-carousel] {
-    --hero-fade-duration: 0ms;
-    --hero-copy-duration: 0ms;
-    --hero-copy-delay: 0ms;
+@media(prefers-reduced-motion:no-preference){
+ #destacados .portada{transition:opacity .26s ease-out,visibility 0s}
+ #destacados .portada[inert]{transition-delay:0s,.26s}
 }

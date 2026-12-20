@@ -1,14 +1,9 @@
-import { readdirSync, existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const publicViews = [
-    "empresa.html", "cotizar.html", "orientacion.html", "portal.html", "mapa.html",
-    ...["catalogo", "casos"].flatMap(folder => readdirSync(join(root,folder)).filter(f=>f.endsWith(".html")).map(f=>folder+"/"+f))
-];
 const htmlFiles = [
-    ...publicViews,
     "404.html",
     "index.html",
     "servicios.html",
@@ -23,7 +18,6 @@ const htmlFiles = [
     "soluciones/ism-boutique/index.html"
 ];
 const indexableFiles = new Set([
-    ...publicViews.filter(f => f !== "empresa.html"),
     "index.html",
     "portafolio.html",
     "privacidad.html",

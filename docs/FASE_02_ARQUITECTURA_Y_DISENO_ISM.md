@@ -6,8 +6,6 @@ La barra de revisión permite saltar a una vista y comprobarla a 390 píxeles o 
 
 ![Portada propuesta en escritorio y móvil](../src/fase-2/vistas/portada.webp)
 
-**Integración pública preparada para Git.** La [portada principal](../index.html), el [catálogo](../catalogo/index.html), los [casos de clientes](../casos/index.html) y el [mapa público](../mapa.html) se generan con las mismas vistas que el prototipo. El sitio conserva el formulario de WhatsApp, la confirmación de servicios, la galería anterior y las preferencias de privacidad. La presentación de ISM y las preguntas frecuentes se encuentran en [Sobre ISM](../empresa.html). El visor de revisión sigue siendo interno.
-
 ## 1. Decisión de arquitectura
 
 **Dar dos entradas al catálogo.** Quien conoce el producto puede abrir su ficha desde Soluciones. Quien parte de una necesidad puede elegirla en «Encontrar mi solución». La misma ficha reúne el alcance, las condiciones y el siguiente paso. Las siglas técnicas se explican en el detalle.
@@ -94,4 +92,4 @@ Se verificaron 45 vistas y estados en Chromium a 320, 390, 768, 1080 y 1440 píx
 
 **Para decidir el paso a fase 3**, revisar si el visitante entiende la diferencia entre solución y servicio, localiza el caso de su rubro y reconoce cuándo puede cotizar o debe solicitar una evaluación. La aprobación visual permanece abierta.
 
-**Continuidad técnica.** La integración genera rutas y metadatos propios. En fase 3, unificar el catálogo con las herramientas comerciales y conservar los identificadores y alias de la fase 1. Los fragmentos del prototipo solo sirven para navegar la propuesta. En fase 5, conectar los flujos de captación, revisar las tarifas en UF y comprobar la recepción de solicitudes con datos autorizados. Las herramientas actuales pueden seguir mostrando la nomenclatura histórica.
+**Continuidad técnica.** En fase 3, sustituir los datos de muestra por el catálogo compartido, conservar los identificadores y alias de la fase 1 y definir rutas públicas con metadatos propios. Los fragmentos del prototipo solo sirven para navegar la propuesta. En fase 5, conectar los flujos de captación, revisar las tarifas en UF y comprobar la recepción de solicitudes con datos autorizados. Las herramientas actuales pueden seguir mostrando la nomenclatura histórica.
