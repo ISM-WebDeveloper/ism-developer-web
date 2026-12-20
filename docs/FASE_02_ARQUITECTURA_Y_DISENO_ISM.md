@@ -53,7 +53,7 @@ ISM-PROJECT tiene una ubicación destacada en la vista completa. Se conserva ISM
 ## 4. Orden de la portada
 
 1. Encabezado con menú, portal y acceso en UF.
-2. Portada con tres mensajes de control manual. El primero presenta el software de gestión, el segundo la presencia digital y el tercero ISM-PROJECT. La transición dura 260 ms y respeta la preferencia de movimiento reducido.
+2. Portada con cuatro mensajes de selección manual. La transición dura 260 ms y respeta la preferencia de movimiento reducido.
 3. Franja con los seis logotipos a color. Cada marca abre su caso.
 4. ISM-PROJECT como plataforma principal.
 5. Cinco familias por necesidad y enlace al catálogo completo.
@@ -62,6 +62,19 @@ ISM-PROJECT tiene una ubicación destacada en la vista completa. Se conserva ISM
 8. Seis servicios técnicos con acceso al configurador.
 9. Método de trabajo y acceso de clientes existentes.
 10. Contacto, navegación secundaria y privacidad.
+
+### Las cuatro portadas
+
+Los indicadores se ubican a la derecha en escritorio y abajo en móvil. Se puede elegir una portada con un clic, deslizar en una pantalla táctil o usar las flechas del teclado al enfocar un indicador. El visor también ofrece acceso directo a cada mensaje.
+
+| Vista | Mensaje y recorrido |
+|---|---|
+| [01 · Software de gestión](../src/fase-2/vistas/portada.webp) | Conserva los accesos a soluciones y proyectos, junto con los compromisos de trabajo a medida, respuesta y atención cercana. |
+| [02 · Tiempo en familia](../src/fase-2/vistas/tiempo.webp) | Conserva la fotografía, el texto, los tres beneficios y la invitación a conocer las soluciones. |
+| [03 · Gestión y datos](../src/fase-2/vistas/datos.webp) | Los títulos y párrafos de ambos lados empiezan a la misma altura. Las dos listas de beneficios se leen en vertical. La pizarra contiene datos ilustrativos. |
+| [04 · Visibilidad en Google](../src/fase-2/vistas/web.webp) | Presenta el recorrido desde la búsqueda de un servicio hasta la solicitud de cotización por WhatsApp. El botón abre el cotizador en UF con SiteFlow seleccionado. |
+
+«Sitio indexable en Google» describe la preparación técnica de la web para buscadores. La inclusión efectiva y la posición en los resultados dependen del buscador.
 
 ## 5. Recorridos para revisar
 

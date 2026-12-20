@@ -48,18 +48,69 @@ $('#pie').innerHTML=`<div class="wrap"><div class="footgrid">
   <div><b>Contacto</b><a href="mailto:contacto@ismdeveloper.cl">contacto@ismdeveloper.cl</a>${arrow('https://wa.me/56968374821','WhatsApp','link')}${arrow('#contacto','Evaluar un proyecto','link')}</div>
 </div><div class="legal"><span>© ISM Developer Studio SpA</span><a href="https://ismdeveloper.cl/privacidad.html" target="_blank" rel="noopener">Privacidad</a></div></div>`;
 
-function hero(n=0){
-  const [line,accent,text,file,first,link,second,other]=destacados[n];
-  return `<div class="panorama shade-${n}"><img src="${media(file)}" alt="" fetchpriority="high"></div>
-   <div class="wrap heroInside"><div class="pitch" aria-live="polite">${label('ISM Developer Studio · Chile')}
-   <h1>${line}<br><em>${accent}</em></h1><p>${text}</p>
-   <div class="actions">${primary(link,first)}${ghost(other,second)}</div></div>
-   <div class="slider" role="group" aria-label="Portadas destacadas">
-     <button class="circle" data-slide="${(n+2)%3}" aria-label="Anterior">${icon('arrow-left',18)}</button>
-     <button class="circle" data-slide="${(n+1)%3}" aria-label="Siguiente">${icon('arrow-right',18)}</button>
-     <span>0${n+1}</span><div class="meter">${destacados.map(([a,b],j)=>`<button data-slide="${j}" aria-label="${a} ${b}" aria-pressed="${n===j}"></button>`).join('')}</div><span>03</span>
-   </div></div>`;
+function heroSlide(item,active){
+  const beneficios=panel=>`<ul class="beneficios">${panel.beneficios.map(([i,t])=>`<li>${icon(i)}${t}</li>`).join('')}</ul>`;
+  const copy=(panel,tag)=>`<${tag}>${panel.titulo}<br><em>${panel.acento}</em></${tag}><p>${panel.texto}</p>`;
+  const photo=`<img src="${media(item.foto)}" alt="" fetchpriority="${active?'high':'low'}">`;
+  const first=item.id==='gestion';
+  const content=item.derecha?
+    `<div class="panelDatos">${copy(item,'h2')}${beneficios(item)}</div>
+     <figure class="pizarra">${photo}<figcaption>Datos ilustrativos</figcaption></figure>
+     <div class="panelDatos">${copy(item.derecha,'h3')}${beneficios(item.derecha)}</div>`:
+    `<div class="${first?'panorama':'escena'}">${photo}</div>
+     <div class="wrap heroInside"><div class="pitch">
+       ${first?label('ISM Developer Studio · Chile'):''}
+       ${copy(item,first?'h1':'h2')}
+       <div class="actions">${item.acciones.map(([url,t],i)=>i?ghost(url,t):primary(url,t)).join('')}</div>
+     </div>${beneficios(item)}</div>`;
+  return `<div class="portada ${item.id}" role="group" aria-roledescription="diapositiva" aria-label="${item.titulo} ${item.acento}" ${active?'':'inert'}>${content}</div>`;
 }
+const numero=n=>String(n).padStart(2,'0');
+function hero(id){
+  const n=Math.max(0,destacados.findIndex(s=>s.id===id));
+  return destacados.map((s,i)=>heroSlide(s,i===n)).join('')+
+   `<div class="slider" role="group" aria-label="Portadas destacadas">
+     <span aria-hidden="true">${numero(n+1)}</span>
+     <div class="meter">${destacados.map((s,j)=>`<button data-slide="${j}" aria-label="${j+1} de ${destacados.length}. ${s.titulo} ${s.acento}" aria-pressed="${n===j}"></button>`).join('')}</div>
+     <span aria-hidden="true">${numero(destacados.length)}</span>
+   </div>`;
+}
+function seleccionarPortada(indice,focus=false){
+  const botones=document.querySelectorAll('.meter button');
+  const n=(indice+botones.length)%botones.length;
+  document.querySelectorAll('.portada').forEach((slide,i)=>{
+    slide.inert=i!==n;
+    botones[i].setAttribute('aria-pressed',String(i===n));
+  });
+  $('.slider span').textContent=numero(n+1);
+  if(focus)botones[n].focus({preventScroll:true});
+  const ismView=n?'inicio/'+destacados[n].id:'inicio';
+  history.replaceState(null,'','#'+ismView);
+  if(window.parent!==window)window.parent.postMessage({ismView},'*');
+}
+let inicioGesto;
+root.addEventListener('touchstart',e=>{
+  inicioGesto=e.touches.length===1&&e.target.closest('.hero')?e.touches[0]:null;
+},{passive:true});
+root.addEventListener('touchend',e=>{
+  if(!inicioGesto)return;
+  const dx=e.changedTouches[0].clientX-inicioGesto.clientX;
+  const dy=e.changedTouches[0].clientY-inicioGesto.clientY;
+  inicioGesto=null;
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6){
+    seleccionarPortada(Number($('.meter [aria-pressed=true]').dataset.slide)-Math.sign(dx));
+  }
+},{passive:true});
+root.addEventListener('keydown',e=>{
+  const button=e.target.closest('[data-slide]');
+  if(!button)return;
+  const n=Number(button.dataset.slide);
+  const indices={ArrowRight:n+1,ArrowDown:n+1,ArrowLeft:n-1,ArrowUp:n-1,Home:0,End:destacados.length-1};
+  if(Object.hasOwn(indices,e.key)){
+    e.preventDefault();
+    seleccionarPortada(indices[e.key],true);
+  }
+});
 const logos = () => `<div class="logos"><div class="wrap">
   ${['badiasalud','proestakis','lecasse','siempre','maige','maciel'].map(k=>`<a href="#caso/${k}" aria-label="Ver proyecto de ${casos[k].nombre}"><img src="${media('brands/'+casos[k].marca)}" alt="${casos[k].nombre}"></a>`).join('')}
 </div></div>`;
@@ -74,8 +125,8 @@ const caseGrid=items=>`<div class="cases">${items.map(([id,c])=>`<a class="caseC
   <div>${img(c.foto)}<span class="floatingArrow">${icon('arrow-up-right')}</span></div>
   <small>${c.rubro}</small><h3>${c.nombre}</h3><p>${c.titulo}</p></a>`).join('')}</div>`;
 const orient=()=>`<section class="orient"><div class="wrap"><div>${label('Diagnóstico digital')}<h2>¿Por dónde empezar?</h2><p>Cuéntanos qué quieres resolver y encuentra la solución que mejor se ajusta a tu negocio.</p></div>${primary('#evaluar','Orientar mi proyecto')}</div></section>`;
-function home(){
-  return `<section id="destacados" class="hero" aria-label="Presentación" aria-roledescription="carrusel">${hero()}</section>
+function home(id){
+  return `<section id="destacados" class="hero" aria-label="Presentación" aria-roledescription="carrusel">${hero(id)}</section>
   ${logos()}${feature()}
   <section class="space pale"><div class="wrap">${heading('Soluciones ISM','¿Qué necesitas resolver?','#soluciones','Explorar las 10 soluciones')}${familyLinks()}</div></section>
   <section class="space"><div class="wrap">${heading('Portafolio','Proyectos de nuestros clientes','#portafolio','Ver los 6 proyectos')}${caseGrid(caseList().slice(0,3))}</div></section>
@@ -222,7 +273,7 @@ function route(){
       if(known(soluciones,id)){view=crumbs('Contacto','#solucion/'+id,soluciones[id].nombre)+contactBlock(id,true);title='Evaluar '+soluciones[id].nombre;break}
       view=home();title='Contacto';target=name;break;
     case 'servicios':case 'proceso':view=home();title=name==='servicios'?'Servicios':'Proceso';target=name;break;
-    default:view=home();title='Software de gestión';current='inicio';
+    default:view=home(name==='inicio'?id:'');title='Software de gestión';current='inicio';
   }
   root.innerHTML=view;
   document.title=title+' · ISM Developer Studio';
@@ -242,11 +293,7 @@ document.addEventListener('click', e=>{
   if(a&&a.getAttribute('href')==='#contenido'){e.preventDefault();root.focus();return}
   if(a&&a.getAttribute('href')===location.hash){e.preventDefault();route();return}
   const button=e.target.closest('[data-slide]');
-  if(button){
-    const index=[...$('.slider').querySelectorAll('button')].indexOf(button);
-    $('#destacados').innerHTML=hero(Number(button.dataset.slide));
-    draw();$('.slider').querySelectorAll('button')[index].focus({preventScroll:true});
-  }
+  if(button)seleccionarPortada(Number(button.dataset.slide));
 });
 document.addEventListener('toggle',e=>{
   if(e.target.matches('details[data-pic][open]')){

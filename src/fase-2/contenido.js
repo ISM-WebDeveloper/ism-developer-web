@@ -159,7 +159,36 @@ const pasos = [
 ];
 
 const destacados = [
-  ['Software de gestión','para tu empresa.','Centraliza clientes, proyectos y operaciones con software a medida y procesos automatizados.','ignaciodesarrollador','Explorar soluciones','#soluciones','Ver proyectos','#portafolio'],
-  ['Tu negocio,','en línea.','Presenta tus servicios en una página web que facilite el contacto, las reservas o la venta de productos.','hero-visibilidad-web','Descubrir SiteFlow','#solucion/site','Ver sitios web','#portafolio/site'],
-  ['De la propuesta','a la entrega.','Sigue cada oportunidad, organiza las tareas de tu equipo y mantén al cliente al día con ISM-PROJECT.','perf/servicio-desarrollo-640','Conocer ISM-PROJECT','#solucion/project','Evaluar mi proyecto','#evaluar']
+  {
+    id:'gestion', foto:'ignaciodesarrollador',
+    titulo:'Software de gestión', acento:'para tu empresa.',
+    texto:'Centraliza clientes, proyectos y operaciones con software a medida y procesos automatizados.',
+    beneficios:[['settings','Soluciones a medida'],['clock-3','Respuesta en 48 hrs hábiles'],['messages-square','Atención cercana']],
+    acciones:[['#soluciones','Explorar soluciones'],['#portafolio','Ver proyectos']]
+  },
+  {
+    id:'tiempo', foto:'ISM_Hero02_Fondo_Familia',
+    titulo:'Digitaliza tu negocio.', acento:'Recupera tu tiempo.',
+    texto:'Automatiza procesos, respuestas y tareas repetitivas para dedicar más tiempo a quienes nos importan.',
+    beneficios:[['clock-3','Más tiempo con tu familia'],['sparkles','Menos estrés'],['workflow','Menos tareas manuales']],
+    acciones:[['#soluciones','Conoce nuestras soluciones']]
+  },
+  {
+    id:'datos', foto:'hero-gestion-mensual',
+    titulo:'Ordena tu gestión.', acento:'Crece con rumbo.',
+    texto:'Reúne tus clientes, ventas y procesos en un solo lugar para direccionar la evolución de tu negocio.',
+    beneficios:[['database','Datos en un solo lugar'],['calendar-check','Seguimiento mensual']],
+    derecha:{
+      titulo:'Decide con datos.', acento:'Y obtén resultados.',
+      texto:'Compara tus resultados y descubre dónde enfocar tu tiempo para dar el próximo paso.',
+      beneficios:[['target','Metas claras'],['trending-up','Decisiones informadas']]
+    }
+  },
+  {
+    id:'web', foto:'hero-visibilidad-web',
+    titulo:'Convierte búsquedas', acento:'en nuevos clientes.',
+    texto:'Diseñamos tu sitio web para que quienes buscan tus servicios en Google puedan ver tu trabajo y pedirte una cotización por WhatsApp.',
+    beneficios:[['target','SEO inicial'],['search','Sitio indexable en Google'],['messages-square','Contacto directo']],
+    acciones:[['https://ismdeveloper.cl/configurador/?producto='+soluciones.site.preset,'Cotizar mi sitio web en UF']]
+  }
 ];
