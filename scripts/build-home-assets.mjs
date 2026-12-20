@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -12,10 +13,15 @@ const check = process.argv.includes("--check");
 const css = ["style", "premium-motion", "privacy-consent", "accessibility", "portal", "mobile-layout", "hero-carousel"];
 const js = ["script", "reveal-compat", "privacy-consent", "analytics", "accessibility", "hero-carousel"];
 let count = 0;
+// Immutable assets need distinct URLs even after a rollback.
+const versions = new Map();
 
 function output(relative, data) {
     const destination = path.join(root, relative);
     const bytes = Buffer.from(data);
+    if (/^assets\/(?:css|js)\/(?:style|portal|script|hero-carousel)\.min\./.test(relative)) {
+        versions.set(relative, createHash("sha256").update(bytes).digest("hex").slice(0, 12));
+    }
     if (check) {
         if (!fs.existsSync(destination) || !fs.readFileSync(destination).equals(bytes)) {
             throw new Error(relative + " is missing or stale. Run npm run build:assets.");
@@ -57,20 +63,14 @@ for (const name of js) {
     output("assets/js/" + name + ".min.js", result.code);
 }
 
-const cssVersions = { "hero-carousel": "1.5.10", portal: "3.0.43", style: "3.0.43" };
-for (const name of css) {
-    const version = cssVersions[name] ?? "3.0.41";
-    html = html.replace(
-        new RegExp(`assets/css/${name}\\.css\\?v=[^" ]+`, "g"),
-        `assets/css/${name}.min.css?v=${version}`,
-    );
-}
-for (const name of js) {
-    const version = name === "hero-carousel" ? "1.5.5" : name === "script" ? "3.0.43" : "3.0.41";
-    html = html.replace(
-        new RegExp(`assets/js/${name}\\.js\\?v=[^" ]+`, "g"),
-        `assets/js/${name}.min.js?v=${version}`,
-    );
+for (const [ext, names] of [["css", css], ["js", js]]) {
+    for (const name of names) {
+        const asset = `assets/${ext}/${name}.min.${ext}`;
+        html = html.replace(
+            new RegExp(`assets/${ext}/${name}\\.${ext}\\?v=[^" ]+`, "g"),
+            `${asset}?v=${versions.get(asset) ?? "3.0.41"}`,
+        );
+    }
 }
 html = html.replace(
     'rel="shortcut icon" href="/ism-favicon-v4.ico"',
