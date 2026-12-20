@@ -932,6 +932,12 @@ const capabilities = document.getElementById("servicios");
 const capabilityPanel = document.getElementById("capabilityPanel");
 if (capabilities && capabilityPanel) {
   const categories = {
+    APM: "Monitoreo del rendimiento de aplicaciones",
+    ITIM: "Monitoreo de infraestructura de TI",
+    BDR: "Respaldo y recuperación ante desastres",
+    IAM: "Gestión de identidades y accesos",
+    VM: "Gestión de vulnerabilidades",
+    ITSM: "Gestión de servicios de TI",
     CRM: "Gestión de relaciones con clientes",
     PMS: "Gestión de proyectos",
     PSA: "Automatización de servicios profesionales",
@@ -977,17 +983,19 @@ if (capabilities && capabilityPanel) {
       ]
     },
     "monitoreo-observabilidad": {
-      heading: "Qué vigilamos",
-      message: "Acordamos qué señales requieren atención y quién debe recibir el aviso cuando algo falla.",
+      heading: "Sistema de monitoreo y observabilidad",
+      codes: ["APM", "ITIM"],
+      message: "Desarrollamos el sistema a medida para que tu equipo pueda operarlo. Si prefieres delegar el monitoreo, ISM también puede supervisar los indicadores y gestionar las alertas.",
       examples: [
-        { icon: "monitor", name: "Disponibilidad", text: "Comprobamos si tu sitio y sus servicios responden desde fuera de tu red." },
-        { icon: "clock-3", name: "Tiempos de respuesta", text: "Medimos qué pantallas o consultas se vuelven lentas y en qué horarios ocurre." },
-        { icon: "chart-no-axes-combined", name: "Errores y alertas", text: "Identificamos fallos repetidos y definimos cuándo avisar al equipo responsable." }
+        { icon: "monitor", name: "Rendimiento de aplicaciones", text: "Mide la disponibilidad, los tiempos de respuesta y los errores de tu sitio, aplicación o API." },
+        { icon: "server", name: "Infraestructura de TI", text: "Supervisa los servidores y el consumo de CPU, memoria y almacenamiento para detectar problemas de capacidad." },
+        { icon: "chart-no-axes-combined", name: "Trazabilidad y alertas", text: "Centraliza los registros de eventos, relaciona los fallos de una misma operación y avisa al equipo responsable." }
       ]
     },
     "respaldo-continuidad": {
-      heading: "Cómo preparamos la recuperación",
-      message: "¿Cuánto tiempo puedes operar sin tu sistema? Esa respuesta orienta la frecuencia de las copias y el orden de recuperación.",
+      heading: "Sistema de respaldo y recuperación",
+      codes: ["BDR"],
+      message: "Implementamos los respaldos según el tiempo que tu negocio puede estar sin servicio. También podemos supervisar las copias y probar la recuperación de los datos.",
       examples: [
         { icon: "database", name: "Copias de datos y archivos", text: "Definimos qué respaldar, con qué frecuencia y cuánto tiempo conservar cada copia." },
         { icon: "server", name: "Pruebas de restauración", text: "Recuperamos una copia en un entorno de prueba y verificamos que la información se pueda usar." },
@@ -995,19 +1003,21 @@ if (capabilities && capabilityPanel) {
       ]
     },
     "ciberseguridad-proteccion": {
-      heading: "Qué protegemos",
-      message: "Revisamos dónde está la información sensible de tu negocio y quién necesita acceder a ella.",
+      heading: "Sistema de gestión de accesos y vulnerabilidades",
+      codes: ["IAM", "VM"],
+      message: "Configuramos los controles de acceso de tu plataforma. También podemos revisar los permisos y coordinar las actualizaciones de seguridad con tu equipo.",
       examples: [
-        { icon: "users-round", name: "Cuentas y permisos", text: "Revisamos accesos por función y retiramos permisos que ya no corresponden." },
-        { icon: "shield-check", name: "Protección de aplicaciones", text: "Revisamos la configuración de seguridad de formularios, sesiones y paneles de administración." },
+        { icon: "users-round", name: "Identidades y accesos", text: "Definimos permisos por función y configuramos la autenticación multifactor para las cuentas que la requieren." },
+        { icon: "shield-check", name: "Vulnerabilidades y parches", text: "Priorizamos las correcciones según su impacto y verificamos el funcionamiento después de cada actualización." },
         { icon: "search-check", name: "Registro de actividad", text: "Definimos qué accesos y cambios sensibles deben quedar registrados para investigar incidentes." }
       ]
     },
     "soporte-gestion": {
-      heading: "Cómo atendemos a tu equipo",
-      message: "Tu equipo necesita saber a quién acudir cuando tiene una duda o cuando una falla detiene el trabajo.",
+      heading: "Sistema de gestión de servicios de TI",
+      codes: ["ITSM"],
+      message: "Implementamos una mesa de ayuda para que tu equipo gestione las solicitudes en un solo lugar. También podemos atender a los usuarios y dar seguimiento a cada caso.",
       examples: [
-        { icon: "messages-square", name: "Asistencia a usuarios", text: "Acompañamos al usuario paso a paso para resolver dudas sobre tareas concretas." },
+        { icon: "messages-square", name: "Mesa de ayuda", text: "Centraliza las consultas en tickets con un responsable, un estado y un plazo de atención." },
         { icon: "settings", name: "Resolución de incidencias", text: "Clasificamos el problema por su impacto, asignamos un responsable y comunicamos los avances." },
         { icon: "list-checks", name: "Seguimiento y cierre", text: "Confirmamos la solución con quien pidió ayuda y documentamos lo aprendido para futuras consultas." }
       ]
@@ -1021,6 +1031,13 @@ if (capabilities && capabilityPanel) {
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-reduced");
   let origin;
   let expansion;
+
+  function categoryLabel(codes) {
+    const label = document.createElement("small");
+    label.textContent = codes.join(" + ");
+    label.title = codes.map(code => code + " — " + categories[code]).join("\n");
+    return label;
+  }
 
   function reveal(element) {
     const rect = element.getBoundingClientRect();
@@ -1054,9 +1071,13 @@ if (capabilities && capabilityPanel) {
     capabilityPanel.querySelector("p").textContent = catalog
       ? "Conoce los sistemas que podemos adaptar a tu negocio, desde tu primera página web hasta la gestión de clientes y proyectos."
       : service.message;
+    configure.href = "configurador/?servicio=" + card.dataset.service;
+    configure.dataset.serviceName = configure.dataset.trackLabel = title;
     const family = chosen && links.get(chosen).parentElement;
-    capabilityPanel.querySelector(".cap-systems h3").textContent = family
+    const heading = capabilityPanel.querySelector(".cap-systems h3");
+    heading.textContent = family
       ? family.querySelector("b").textContent : catalog ? "Todas las soluciones" : service.heading;
+    if (!catalog && service.codes) heading.append(categoryLabel(service.codes));
     const examples = !catalog ? service.examples : family
       ? [...family.querySelectorAll("[data-solution]")].map(link => ({ id: link.dataset.solution }))
       : Object.keys(systems).map(id => ({ id }));
@@ -1070,13 +1091,7 @@ if (capabilities && capabilityPanel) {
       const name = document.createElement("strong");
       name.textContent = link ? link.textContent.trim() : example.name;
       item.append(icon, name);
-      if (link) {
-        const label = document.createElement("small");
-        const codes = systems[example.id][0];
-        label.textContent = codes.join(" + ");
-        label.title = codes.map(code => code + " — " + categories[code]).join("\n");
-        item.append(label);
-      }
+      if (link) item.append(categoryLabel(systems[example.id][0]));
       const summary = document.createElement("span");
       summary.textContent = example.text || systems[example.id][1];
       item.append(summary);
