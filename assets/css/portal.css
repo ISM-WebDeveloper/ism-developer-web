@@ -85,7 +85,6 @@
 .motion-reduced .ism-brands-list img{transition:none}
 
 /* Desplegables de la navegación principal */
-.nav-group{position:relative}
 .nav-group button{
   display:flex;align-items:center;gap:8px;justify-content:center;
   padding:12px 10px;border:0;background:none;cursor:pointer;
@@ -97,14 +96,36 @@
 }
 .nav-group button[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
 .nav-group button:is(:hover,[aria-expanded=true]),.nav-group .nav-portal-link{color:#72dcfa}
-.nav-panel:not([hidden]){
-  display:grid;grid-auto-flow:column;position:absolute;top:calc(100% + 10px);
-  width:max-content;max-height:calc(100dvh - 118px);overflow:auto;
-  padding:14px;border:1px solid #38bdf844;border-radius:18px;
-  background:#081523fa;box-shadow:0 20px 48px #02081766
+.nav-panel{
+  position:absolute;max-height:calc(100dvh - 130px);overflow:auto;
+  border:1px solid #263c50;border-radius:12px;background:#0b1a2b;
+  box-shadow:0 20px 48px #02081766;color:#f4f8fc
 }
-#navSolutions{left:-100px}
-#navPortal{right:0;width:360px;padding:4px 16px;background:#0b1a2b;border-color:#263c50;border-radius:12px}
+#navSolutions{
+  inset:calc(100% + 24px) 0 auto;width:min(100%,1240px);
+  margin:auto;padding:0 2vw;font-size:clamp(13px,1.26vw,16px)
+}
+.sol-head,.sol-foot,#navSolutions a{display:flex;align-items:center;gap:12px}
+.sol-head,.sol-foot{padding:20px 0}
+.sol-head{justify-content:space-between;font-size:1.3em}
+.sol-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:16px;
+  padding:26px 0;border-block:1px solid #293d50
+}
+.sol-grid b{display:block;margin-bottom:14px}
+#navSolutions a{
+  color:#41d5ff;font-size:clamp(12px,1.08vw,14px);
+  padding:0;gap:10px;border-radius:4px
+}
+#navSolutions .sol-grid a{padding:9px 0;color:#e6eff9;font-weight:600}
+#navSolutions a:is(:hover,:focus-visible){color:white;background:#38bdf815}
+#navSolutions .sol-grid a:is(:hover,:focus-visible){color:#41d5ff}
+#navSolutions svg{
+  width:1.35em;height:1.35em;flex:none;stroke:#41d5ff;stroke-width:1.7;
+  stroke-linejoin:round;stroke-linecap:round;fill:none
+}
+.sol-foot{font-size:14px}
+#navPortal{top:calc(100% + 10px);right:0;width:360px;padding:4px 16px}
 #navPortal a{
   display:grid;grid-template-columns:24px 1fr 18px;gap:14px;align-items:center;
   padding:18px 6px;color:#f4f8fc;font-size:16px;font-weight:700;border-radius:0
@@ -113,16 +134,11 @@
 #navPortal svg{width:100%;height:auto;stroke-width:1.7;color:#41d5ff}
 #navPortal small{display:block;margin-top:3px;font-size:13px;color:#bfd0df;font-weight:400}
 #navPortal a:is(:hover,:focus-visible){color:#41d5ff;background:transparent}
-.nav-panel>div+div{border-left:1px solid #7dd3fc30;padding-left:14px;margin-left:14px}
-.nav-panel strong{display:block;padding:8px 12px;color:#72dcfa;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.nav-panel a{
-  display:block;white-space:normal;text-align:left;color:#deebf7;
-  font-size:14px;font-weight:600;line-height:1.45;border-radius:9px;padding:10px 12px
-}
+.nav-panel a{white-space:normal;text-align:left;line-height:1.45}
 .nav-panel a::after{display:none}
-.nav-panel a:is(:hover,:focus-visible){background:#38bdf815;color:#72dcfa;box-shadow:none}
-#navSolutions a:last-child{color:#72dcfa}
+.nav-panel a:hover{box-shadow:none}
 @media(min-width:1025px){
+  .sol-foot a:last-child{margin-left:auto}
   .nav-access{position:absolute;right:96px}
   .scrolled .nav-access{right:254px}
   .premium-navbar.scrolled{grid-template-columns:minmax(174px,1fr) auto minmax(330px,1fr)}
@@ -140,14 +156,16 @@
 @media(max-width:1024px){
   #primaryNav{justify-content:flex-start;max-height:calc(100dvh - 132px);overflow:auto;overscroll-behavior:contain}
   #primaryNav>li{flex:none}
+  .nav-group{position:relative}
   .nav-group button{width:100%;min-height:44px;font-size:14px}
-  #primaryNav .nav-panel:not([hidden]){
-    position:static;width:100%;max-height:none;grid-auto-flow:row;
-    padding:6px;background:#11253a;box-shadow:none;border-radius:12px
-  }
-  .nav-panel>div+div{margin:8px 0 0;padding:8px 0 0;border:0;border-top:1px solid #7dd3fc30}
-  .nav-panel strong{font-size:11px}
-  #primaryNav #navPortal:not([hidden]){padding:2px 12px;background:#0b1a2b}
+  .nav-panel{position:static;max-height:none;box-shadow:none}
+  #navSolutions{padding:0 18px;font-size:15px}
+  .sol-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));padding:18px 0}
+  .sol-grid b{margin-bottom:4px}
+  #navSolutions a{justify-content:flex-start;font-size:14px}
+  .sol-head,.sol-foot{flex-direction:column;align-items:flex-start;gap:0;padding:12px 0}
+  .sol-head{font-size:17px}
+  #navPortal{width:100%;padding:2px 12px}
   #navPortal a{grid-template-columns:20px 1fr 16px;gap:10px;padding:15px 0;font-size:14px}
   #navPortal small{font-size:12px}
 }
