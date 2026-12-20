@@ -243,11 +243,51 @@
     
             <ul class="nav-links" id="primaryNav">
                 <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#servicios">Servicios</a></li>
+                <li class="nav-group">
+                    <button type="button" aria-expanded="false" aria-controls="navSolutions">Soluciones</button>
+                    <div id="navSolutions" class="nav-panel" hidden>
+                        <div>
+                            <strong>Soluciones empresariales</strong>
+                            <a href="#proyectos" data-solution="ism-project">Gestión empresarial y proyectos</a>
+                            <a href="#proyectos" data-solution="ism-stock">Inventarios y bodegas</a>
+                            <a href="#proyectos" data-solution="ism-reservas">Salud y reservas</a>
+                            <a href="#proyectos" data-solution="ism-configurador">Ventas y cotizaciones</a>
+                            <a href="#proyectos" data-solution="ism-boutique">Presencia digital y comercio</a>
+                            <a href="#proyectos" data-solution="">Ver todas las soluciones →</a>
+                        </div>
+                        <div>
+                            <strong>Capacidades de ISM</strong>
+                            <a href="#servicios" data-capacity="desarrollo-implementacion">Desarrollo e Implementación</a>
+                            <a href="#servicios" data-capacity="mantenimiento-evolucion">Mantenimiento y Evolución</a>
+                            <a href="#servicios" data-capacity="monitoreo-observabilidad">Monitoreo y Observabilidad</a>
+                            <a href="#servicios" data-capacity="respaldo-continuidad">Respaldo y Continuidad Operacional</a>
+                            <a href="#servicios" data-capacity="ciberseguridad-proteccion">Ciberseguridad y Protección Digital</a>
+                            <a href="#servicios" data-capacity="soporte-gestion">Soporte y Gestión de Servicios</a>
+                            <a href="#servicios">Explorar capacidades →</a>
+                        </div>
+                    </div>
+                </li>
                 <li><a href="#proyectos">Portafolio ISM</a></li>
                 <li><a href="#proceso">Proceso</a></li>
-                <li><a href="#portal" class="nav-portal-link">Portal</a></li>
                 <li><a href="#contacto">Contacto</a></li>
+                <li class="nav-group nav-access">
+                    <button type="button" class="nav-portal-link" aria-expanded="false" aria-controls="navPortal">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                        Portal
+                    </button>
+                    <div id="navPortal" class="nav-panel" hidden>
+                        <div>
+                            <a href="https://control.ismdeveloper.cl/prospect" target="_blank" rel="noopener noreferrer" data-track-event="portal_open" data-track-category="portal" data-track-label="Propuesta">
+                                Revisar mi propuesta ↗
+                                <small>Cotizaciones, demos y documentos compartidos.</small>
+                            </a>
+                            <a href="https://control.ismdeveloper.cl/portal" target="_blank" rel="noopener noreferrer" data-track-event="portal_open" data-track-category="portal" data-track-label="Cliente">
+                                Ingresar a mi proyecto ↗
+                                <small>Avances, entregables y seguimiento del proyecto.</small>
+                            </a>
+                        </div>
+                    </div>
+                </li>
             </ul>
     
             <div class="nav-conversion-slot" aria-label="Accesos de orientación y evaluación">

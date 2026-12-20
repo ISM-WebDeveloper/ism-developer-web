@@ -43,9 +43,38 @@ window.addEventListener("pageshow", restoreRequestedPosition);
 const navbar = document.getElementById("navbar");
 const navToggle = document.getElementById("navToggle");
 const primaryNav = document.getElementById("primaryNav");
+let openNavButton;
+function closeNavPanel() {
+  if (!openNavButton) return;
+  openNavButton.setAttribute("aria-expanded", "false");
+  openNavButton.nextElementSibling.hidden = true;
+  openNavButton = null;
+}
+primaryNav?.querySelectorAll(".nav-group > button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const opening = openNavButton !== button;
+    closeNavPanel();
+    if (!opening) return;
+    openNavButton = button;
+    button.setAttribute("aria-expanded", "true");
+    button.nextElementSibling.hidden = false;
+    clearNavbarHideTimer();
+    if (window.innerWidth <= 1024) primaryNav.scrollTop = button.parentElement.offsetTop - 8;
+  });
+});
+document.addEventListener("click", (event) => {
+  if (openNavButton && !openNavButton.parentElement.contains(event.target)) closeNavPanel();
+  if (navbar?.classList.contains("menu-open") && !event.composedPath().includes(navbar)) navToggle.click();
+});
+navbar?.addEventListener("focusout", (event) => {
+  if (openNavButton && event.relatedTarget && !openNavButton.parentElement.contains(event.relatedTarget)) {
+    closeNavPanel();
+  }
+});
 let navbarHideTimer;
 const setNavigationOpen = (isOpen) => {
   if (!navbar || !navToggle) return;
+  if (!isOpen) closeNavPanel();
   navbar.classList.toggle("menu-open", isOpen);
   navToggle.setAttribute("aria-expanded", String(isOpen));
   navToggle.setAttribute("aria-label", isOpen ? "Cerrar menú principal" : "Abrir menú principal");
@@ -74,7 +103,9 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     if (!target) return;
     event.preventDefault();
     setNavigationOpen(false);
-    scrollToSection(target);
+    const capacity = link.dataset.capacity;
+    const card = capacity && target.querySelector(`[href$="?servicio=${capacity}"]`)?.closest("article");
+    scrollToSection(card || target);
     if (window.location.hash !== href) {
       history.pushState(null, "", href);
     }
@@ -82,6 +113,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
+    if (openNavButton) openNavButton.focus();
     setNavigationOpen(false);
   }
 });
@@ -102,7 +134,7 @@ const clearNavbarHideTimer = () => {
 const scheduleNavbarHide = () => {
   clearNavbarHideTimer();
   if (!navbar || window.innerWidth <= 600 || window.scrollY <= NAVBAR_SCROLL_THRESHOLD) return;
-  if (navbar.classList.contains("menu-open")) return;
+  if (navbar.classList.contains("menu-open") || openNavButton) return;
 
   navbarHideTimer = window.setTimeout(() => {
     if (window.scrollY > NAVBAR_SCROLL_THRESHOLD && !navbar.classList.contains("menu-open")) {
@@ -571,6 +603,14 @@ if (portfolioSection) {
     tab.addEventListener("click", () => {
       state.tab = tab.dataset.portfolioTab === "solutions" ? "solutions" : "clients";
       renderCurrentPanel();
+    });
+  });
+
+  primaryNav?.querySelectorAll("[data-solution]").forEach((link) => {
+    link.addEventListener("click", () => {
+      state.tab = "solutions";
+      state.selected.solutions = Math.max(0, portfolioData.solutions.findIndex(item => item.id === link.dataset.solution));
+      renderCurrentPanel({ animate: false });
     });
   });
 

@@ -26,11 +26,19 @@ function output(relative, data) {
     count++;
 }
 
+let html = fs.readFileSync(path.join(root, "src/index.home.html"), "utf8");
 for (const name of css) {
     const relative = "assets/css/" + name + ".css";
+    const code = fs.readFileSync(path.join(root, relative));
+    // Keep the navigation within the home CSS budget. Only omit unused classes
+    // from the former static configurator preview, never the embedded app.
+    const previewClasses = name === "style"
+        ? code.toString().match(/configurator-(?:cta|preview)-[a-z-]+/g) ?? []
+        : [];
     const result = transform({
         filename: relative,
-        code: fs.readFileSync(path.join(root, relative)),
+        code,
+        unusedSymbols: [...new Set(previewClasses)].filter(name => !html.includes(name)),
         minify: true,
         targets: { chrome: 109 << 16, firefox: 115 << 16, safari: 16 << 16 },
         errorRecovery: false,
@@ -49,8 +57,7 @@ for (const name of js) {
     output("assets/js/" + name + ".min.js", result.code);
 }
 
-let html = fs.readFileSync(path.join(root, "src/index.home.html"), "utf8");
-const cssVersions = { "hero-carousel": "1.5.10", portal: "3.0.42" };
+const cssVersions = { "hero-carousel": "1.5.10", portal: "3.0.43", style: "3.0.43" };
 for (const name of css) {
     const version = cssVersions[name] ?? "3.0.41";
     html = html.replace(
@@ -59,7 +66,7 @@ for (const name of css) {
     );
 }
 for (const name of js) {
-    const version = name === "hero-carousel" ? "1.5.5" : "3.0.41";
+    const version = name === "hero-carousel" ? "1.5.5" : name === "script" ? "3.0.43" : "3.0.41";
     html = html.replace(
         new RegExp(`assets/js/${name}\\.js\\?v=[^" ]+`, "g"),
         `assets/js/${name}.min.js?v=${version}`,
