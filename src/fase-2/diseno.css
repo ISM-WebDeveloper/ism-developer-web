@@ -121,9 +121,7 @@ em{color:var(--aqua);font-style:normal}
 .panelDatos p{font-size:clamp(15px,1.17vw,20px);line-height:1.55;color:#dbeafe;margin:18px 0 23px;max-width:35ch;text-wrap:balance}
 .panelDatos .beneficios{flex-direction:column;align-items:flex-start}
 .panelDatos:last-child .beneficios{align-items:flex-end}
-.slider{position:absolute;top:50%;right:clamp(1px,1.1vw,32px);transform:translateY(-50%);flex-direction:column;gap:8px;text-shadow:0 1px 5px #000}
-.slider span{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.08em}
-.slider span:last-child{color:#aec1d2}
+.slider{position:absolute;top:50%;right:clamp(1px,1.1vw,32px);transform:translateY(-50%)}
 .meter{display:flex;flex-direction:column}
 .meter button{width:40px;height:44px;display:grid;place-items:center;border-radius:5px}
 .meter button:after{content:"";height:34px;width:4px;background:#91aabc99;box-shadow:0 0 5px #06152180;border-radius:3px}
@@ -352,7 +350,7 @@ aside .btn{margin-top:24px}
   .pizarra img{position:absolute;object-position:center 25%}
   .pizarra:after{background:linear-gradient(0deg,#08182a,transparent 45%,transparent 85%,#08182a)}
   .pizarra figcaption{bottom:4px;font-size:10px}
-  .slider{top:auto;right:50%;bottom:5px;transform:translateX(50%);flex-direction:row;gap:8px}
+  .slider{top:auto;right:50%;bottom:5px;transform:translateX(50%)}
   .meter{flex-direction:row}
   .meter button{width:43px;height:44px}
   .meter button:after{height:3px;width:35px}

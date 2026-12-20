@@ -65,14 +65,11 @@ function heroSlide(item,active){
      </div>${beneficios(item)}</div>`;
   return `<div class="portada ${item.id}" role="group" aria-roledescription="diapositiva" aria-label="${item.titulo} ${item.acento}" ${active?'':'inert'}>${content}</div>`;
 }
-const numero=n=>String(n).padStart(2,'0');
 function hero(id){
   const n=Math.max(0,destacados.findIndex(s=>s.id===id));
   return destacados.map((s,i)=>heroSlide(s,i===n)).join('')+
    `<div class="slider" role="group" aria-label="Portadas destacadas">
-     <span aria-hidden="true">${numero(n+1)}</span>
      <div class="meter">${destacados.map((s,j)=>`<button data-slide="${j}" aria-label="${j+1} de ${destacados.length}. ${s.titulo} ${s.acento}" aria-pressed="${n===j}"></button>`).join('')}</div>
-     <span aria-hidden="true">${numero(destacados.length)}</span>
    </div>`;
 }
 function seleccionarPortada(indice,focus=false){
@@ -82,7 +79,6 @@ function seleccionarPortada(indice,focus=false){
     slide.inert=i!==n;
     botones[i].setAttribute('aria-pressed',String(i===n));
   });
-  $('.slider span').textContent=numero(n+1);
   if(focus)botones[n].focus({preventScroll:true});
   const ismView=n?'inicio/'+destacados[n].id:'inicio';
   history.replaceState(null,'','#'+ismView);
