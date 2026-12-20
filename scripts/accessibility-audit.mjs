@@ -141,8 +141,16 @@ if (!/id="contactFormStatus"[^>]*role="status"[^>]*aria-live="polite"/i.test(ind
 if (!/id="serviceConfiguratorDialog"[\s\S]*?aria-modal="true"/i.test(indexHtml)) {
   errors.push('index.html: el diálogo de servicios no declara aria-modal="true".');
 }
-if (!/role="tablist"/i.test(indexHtml) || !/role="tabpanel"/i.test(indexHtml)) {
-  errors.push('index.html: el selector de proyectos no expone patrón tablist/tabpanel.');
+if (!/id="portfolioPanel"[^>]*role="region"[^>]*aria-label="[^"]+"/i.test(indexHtml) ||
+    !/id="portfolioSelectionStatus"[^>]*role="status"[^>]*aria-live="polite"/i.test(indexHtml)) {
+  errors.push('index.html: falta el nombre del portafolio o el anuncio del cliente seleccionado.');
+}
+const capabilityButtons = indexHtml.match(/<button\b[^>]*\bdata-service="[^"]+"[^>]*>/gi) || [];
+if (capabilityButtons.length !== 6 || capabilityButtons.some(tag =>
+    !tag.includes('aria-controls="capabilityPanel"') || !tag.includes('aria-expanded="false"')) ||
+    !/id="capabilityPanel"[^>]*role="region"[^>]*aria-labelledby="capTitle"[^>]*hidden/i.test(indexHtml) ||
+    !indexHtml.includes('id="capTitle"')) {
+  errors.push('index.html: comprueba los seis botones de capacidades y el panel de detalle asociado.');
 }
 
 const portfolioHtml = read('portafolio.html');

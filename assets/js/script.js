@@ -103,9 +103,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     if (!target) return;
     event.preventDefault();
     setNavigationOpen(false);
-    const capacity = link.dataset.capacity;
-    const card = capacity && target.querySelector(`[href$="?servicio=${capacity}"]`)?.closest("article");
-    scrollToSection(card || target);
+    scrollToSection(target);
     if (window.location.hash !== href) {
       history.pushState(null, "", href);
     }
@@ -245,24 +243,18 @@ const portfolioSection = document.querySelector(".ism-portfolio-section");
 if (portfolioSection) {
   const portfolioPanel = document.getElementById("portfolioPanel");
   const portfolioStatus = document.getElementById("portfolioSelectionStatus");
-  const portfolioTabs = [...portfolioSection.querySelectorAll("[data-portfolio-tab]")];
   const portfolioDataNode = document.getElementById("ismPortfolioData");
-  let portfolioData = { solutions: [], clients: [] };
+  let portfolioData = { clients: [] };
   if (portfolioDataNode) {
     try {
       portfolioData = JSON.parse(portfolioDataNode.textContent || "{}");
     } catch (error) {
-      console.error("No fue posible cargar el catálogo principal de soluciones.", error);
+      console.error("No fue posible cargar el portafolio de clientes.", error);
     }
   }
   const portfolioIconPaths = {
-    "monitor-smartphone": `<rect x="3" y="4" width="13" height="10" rx="2"/><path d="M7 19h5M9.5 14v5"/><rect x="17" y="7" width="4" height="9" rx="1"/>`,
-    "shopping-bag": `<path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>`,
+    "globe": `<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>`,
     "calendar-check": `<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m8 15 2 2 4-4"/>`,
-    "briefcase-business": `<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/>`,
-    "layout-dashboard": `<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="4" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>`,
-    "package-search": `<path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 4-1.8M21 7v6"/><path d="M12 11v10"/><circle cx="18" cy="17" r="3"/><path d="m20.2 19.2 1.8 1.8"/>`,
-    "settings-2": `<path d="M4 6h8M16 6h4M14 4v4M4 12h3M11 12h9M9 10v4M4 18h10M18 18h2M16 16v4"/>`,
     "sparkles": `<path d="m12 3 1.1 3.1L16 7.2l-2.9 1.1L12 11l-1.1-2.7L8 7.2l2.9-1.1L12 3Z"/><path d="m18 12 .8 2.2L21 15l-2.2.8L18 18l-.8-2.2L15 15l2.2-.8L18 12Z"/><path d="m6 13 1 2.8L10 17l-3 1.2L6 21l-1-2.8L2 17l3-1.2L6 13Z"/>`,
     "truck": `<path d="M3 6h11v9H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>`,
     "server": `<rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6h.01M8 17h.01M12 6h5M12 17h5"/>`
@@ -303,11 +295,8 @@ if (portfolioSection) {
     `;
   };
   const renderDetail=(item) => {
-    const isSolution = item.type === "Solución ISM";
-    const commercialMarkup = "";
-
     return `
-      <div class="ism-portfolio-detail${isSolution ? "" : " is-client"}">
+      <div class="ism-portfolio-detail is-client">
         ${renderGallery(item)}
         <div class="ism-portfolio-copy">
           <div class="ism-portfolio-copy-top">
@@ -315,26 +304,21 @@ if (portfolioSection) {
           </div>
           <h3>${item.name}</h3>
           <p>${item.description}</p>
-          ${commercialMarkup}
           <div class="ism-portfolio-use-case"><strong>Puede ayudarte si:</strong> ${item.useCase}</div>
           <div class="ism-portfolio-stack">${item.stack}</div>
           <a class="ism-portfolio-detail-link" href="${item.link}"
-            data-track-event="${isSolution ? "solution_quote_click" : "project_click"}"
-            data-track-category="${isSolution ? "solutions" : "portfolio"}"
-            data-track-label="${item.name}"
-            ${isSolution ? `data-solution-quote="true" data-solution-id="${item.id}" data-solution-name="${item.name}"` : ""}>
+            data-track-event="project_click" data-track-category="portfolio" data-track-label="${item.name}">
             ${item.ctaLabel || "Ver implementación"} <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
     `;
   };
-  const renderWorkbench = (items, selectedIndex, selectorLabel) => {
+  const renderWorkbench = (items, selectedIndex) => {
     const selectedItem = items[selectedIndex];
     return `
       <div class="ism-portfolio-workbench${items.length > 4 ? " is-tools" : ""}">
-        <div class="ism-portfolio-selector">
-          ${selectorLabel ? `<span class="ism-portfolio-selector-label">${selectorLabel}</span>` : ""}
+        <div class="ism-portfolio-selector" role="group" aria-label="Seleccionar cliente">
           ${items.map((item, index) => `
             <button class="ism-portfolio-item-button${index === selectedIndex ? " is-active" : ""}" type="button"
               aria-pressed="${index === selectedIndex}" data-portfolio-item-index="${index}">
@@ -350,10 +334,7 @@ if (portfolioSection) {
       </div>
     `;
   };
-  const state = {
-    tab: "clients",
-    selected: { clients: 0, solutions: 0 }
-  };
+  let selectedClient = 0;
   const syncLucide = () => {
     if (window.lucide?.createIcons) {
       window.lucide.createIcons();
@@ -556,16 +537,16 @@ if (portfolioSection) {
   };
   const bindPanelInteractions = () => {
     if (!portfolioPanel) return;
-    const items = portfolioData[state.tab];
+    const items = portfolioData.clients;
     portfolioPanel.querySelectorAll("[data-portfolio-item-index]").forEach((button) => {
       button.addEventListener("click", () => {
-        state.selected[state.tab] = Number(button.dataset.portfolioItemIndex);
+        selectedClient = Number(button.dataset.portfolioItemIndex);
         renderCurrentPanel();
       });
     });
     portfolioPanel.querySelectorAll("[data-portfolio-image-index]").forEach((button) => {
       button.addEventListener("click", () => {
-        const item = items[state.selected[state.tab]];
+        const item = items[selectedClient];
         updateGalleryImage(item, Number(button.dataset.portfolioImageIndex));
       });
     });
@@ -580,39 +561,19 @@ if (portfolioSection) {
       if (token !== portfolioRenderToken) return;
     }
 
-    portfolioTabs.forEach((tab) => {
-      const active = tab.dataset.portfolioTab === state.tab;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", String(active));
-    });
-
-    const items = portfolioData[state.tab];
-    const selectedIndex = state.selected[state.tab];
-    const selectorLabel = state.tab === "solutions" ? "Soluciones ISM" : "";
-    const current = items[selectedIndex];
-    portfolioPanel.innerHTML = renderWorkbench(items, selectedIndex, selectorLabel);
-    portfolioPanel.setAttribute("aria-label", state.tab === "solutions" ? "Soluciones ISM" : "Clientes ISM");
+    const restoreSelection = portfolioPanel.contains(document.activeElement) &&
+      document.activeElement.hasAttribute("data-portfolio-item-index");
+    const current = portfolioData.clients[selectedClient];
+    portfolioPanel.innerHTML = renderWorkbench(portfolioData.clients, selectedClient);
+    if (restoreSelection) {
+      portfolioPanel.querySelector('[data-portfolio-item-index][aria-pressed="true"]')?.focus({ preventScroll: true });
+    }
     if (portfolioStatus) portfolioStatus.textContent = `Mostrando ${current.name}.`;
 
     bindPanelInteractions();
     syncLucide();
     requestAnimationFrame(() => requestAnimationFrame(animatePortfolioEntrance));
   };
-
-  portfolioTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      state.tab = tab.dataset.portfolioTab === "solutions" ? "solutions" : "clients";
-      renderCurrentPanel();
-    });
-  });
-
-  primaryNav?.querySelectorAll("[data-solution]").forEach((link) => {
-    link.addEventListener("click", () => {
-      state.tab = "solutions";
-      state.selected.solutions = Math.max(0, portfolioData.solutions.findIndex(item => item.id === link.dataset.solution));
-      renderCurrentPanel({ animate: false });
-    });
-  });
 
   renderCurrentPanel({ animate: false });
 }
@@ -926,135 +887,6 @@ if (contactForm) {
   });
 }
 
-const solutionQuoteDialog = document.getElementById("solutionQuoteDialog");
-if (solutionQuoteDialog) {
-  const solutionQuoteProductName = document.getElementById("solutionQuoteProductName");
-  const quoteCloseButtons = [...solutionQuoteDialog.querySelectorAll("[data-solution-quote-cancel]")];
-  const quoteRoutes = [...solutionQuoteDialog.querySelectorAll("[data-solution-quote-route]")];
-
-  let quoteContext = { id: "", name: "" };
-
-  const configuratorProductAliases = {
-    "ism-stock": "ism-stock-control",
-    "ism-control": "ism-gestion-control",
-    "ism-project": "tool-service-hours",
-    "ism-configurador": "tool-service-sizing",
-    "ism-reservas": "tool-availability-agenda",
-    "ism-asistente": "guia-web"
-  };
-
-  const contactPromptMap = {
-    "ism-presencia-digital": "Cuéntanos qué necesita comunicar, captar o mejorar tu presencia digital.",
-    "ism-boutique": "Cuéntanos qué productos quieres mostrar y cómo recibes hoy las consultas de tus clientes.",
-    "ism-reservas": "Cuéntanos cómo coordinas hoy horarios, disponibilidad y reservas.",
-    "ism-project": "Cuéntanos cómo registras hoy horas, actividades, clientes y proyectos.",
-    "ism-control": "Cuéntanos qué procesos, responsables o módulos necesitas centralizar.",
-    "ism-stock": "Cuéntanos cómo manejas hoy stock, bodegas, entregas o movimientos.",
-    "ism-configurador": "Cuéntanos qué servicios, variables u opciones debería poder configurar tu cliente o equipo.",
-    "ism-asistente": "Cuéntanos qué preguntas debería responder tu cliente y qué recomendación quieres entregar al final."
-  };
-
-  const openSolutionQuoteDialog = (productId, productName) => {
-    quoteContext = { id: productId || "", name: productName || "Solución ISM" };
-    if (solutionQuoteProductName) solutionQuoteProductName.textContent = quoteContext.name;
-
-    if (typeof solutionQuoteDialog.showModal === "function") {
-      solutionQuoteDialog.showModal();
-      requestAnimationFrame(() => {
-        window.lucide?.createIcons?.();
-        solutionQuoteDialog.querySelector("[data-solution-quote-route]")?.focus();
-      });
-    }
-  };
-
-  const closeSolutionQuoteDialog = () => {
-    if (solutionQuoteDialog.open) solutionQuoteDialog.close();
-  };
-
-  const trackQuoteRoute = (route) => {
-    window.trackEvent?.("solution_quote_route_click", {
-      event_category: "conversion",
-      product_interest: quoteContext.id,
-      solution_name: quoteContext.name,
-      quote_route: route,
-      section: "portfolio-popup"
-    });
-  };
-
-  const openConfigurator = () => {
-    const product = configuratorProductAliases[quoteContext.id] || quoteContext.id;
-    const params = new URLSearchParams({ servicio: "desarrollo-implementacion" });
-    if (product) params.set("producto", product);
-    if (quoteContext.name) params.set("solucion", quoteContext.name);
-    window.location.href = `configurador/?${params.toString()}`;
-  };
-
-  const openAssistant = () => {
-    const params = new URLSearchParams();
-    if (quoteContext.id) params.set("producto", quoteContext.id);
-    if (quoteContext.name) params.set("solucion", quoteContext.name);
-    params.set("origen", "catalogo-soluciones");
-    window.location.href = `guia-web/?${params.toString()}`;
-  };
-
-  const openContactForm = () => {
-    closeSolutionQuoteDialog();
-    const contactSection = document.getElementById("contacto");
-    const contactSelect = document.getElementById("contactServicio");
-    const messageField = document.getElementById("contactMensaje");
-    const nameField = document.getElementById("contactNombre");
-
-    if (contactSelect && quoteContext.name) {
-      const matchingOption = [...contactSelect.options].find((option) => option.value === quoteContext.name);
-      if (matchingOption) contactSelect.value = quoteContext.name;
-    }
-    if (messageField && !messageField.value) {
-      messageField.placeholder = contactPromptMap[quoteContext.id] || `Cuéntanos qué necesitas resolver con ${quoteContext.name}.`;
-    }
-
-    contactSection?.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.setTimeout(() => nameField?.focus({ preventScroll: true }), 650);
-  };
-
-  const openWhatsApp = () => {
-    const message = [
-      "Hola, Ignacio. Quiero cotizar una solución con ISM Developer.",
-      "",
-      `Solución de interés: ${quoteContext.name}`,
-      "Quiero revisar si se adapta a mi necesidad y conocer el alcance inicial."
-    ].join("\n");
-    window.open(
-      `https://wa.me/56968374821?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  };
-
-  document.addEventListener("click", (event) => {
-    const quoteButton = event.target.closest("[data-solution-quote='true']");
-    if (!quoteButton) return;
-    event.preventDefault();
-    openSolutionQuoteDialog(quoteButton.dataset.solutionId, quoteButton.dataset.solutionName);
-  });
-
-  quoteCloseButtons.forEach((button) => button.addEventListener("click", closeSolutionQuoteDialog));
-
-  solutionQuoteDialog.addEventListener("click", (event) => {
-    if (event.target === solutionQuoteDialog) closeSolutionQuoteDialog();
-  });
-
-  quoteRoutes.forEach((button) => {
-    button.addEventListener("click", () => {
-      const route = button.dataset.solutionQuoteRoute;
-      trackQuoteRoute(route);
-      if (route === "configurator") return openConfigurator();
-      if (route === "assistant") return openAssistant();
-      if (route === "form") return openContactForm();
-      if (route === "whatsapp") return openWhatsApp();
-    });
-  });
-}
-
 // LUCIDE ICONS
 // Convierte los <i data-lucide=""> en iconos SVG
 if (window.lucide) {
@@ -1095,6 +927,224 @@ faqItems.forEach((item, index) => {
     answer.style.maxHeight = `${answer.scrollHeight}px`;
   });
 });
+// Capacidades y sistemas de la portada. Los nombres e iconos vienen del menú.
+const capabilities = document.getElementById("servicios");
+const capabilityPanel = document.getElementById("capabilityPanel");
+if (capabilities && capabilityPanel) {
+  const categories = {
+    CRM: "Gestión de relaciones con clientes",
+    PMS: "Gestión de proyectos",
+    PSA: "Automatización de servicios profesionales",
+    DMS: "Gestión documental electrónica",
+    IMS: "Gestión de inventarios",
+    WMS: "Gestión de bodegas",
+    PM: "Gestión de la práctica profesional",
+    ARS: "Agenda y reserva de horas",
+    CPQ: "Configuración, precios y cotización",
+    GSS: "Sistema de venta guiada",
+    PIM: "Gestión de información de productos",
+    CMS: "Gestión de contenidos"
+  };
+  const systems = {
+    "ism-project": [["CRM", "PMS", "PSA"], "Centraliza clientes y proyectos y automatiza parte de la gestión de servicios profesionales."],
+    "ism-meetflow": [["PMS", "DMS"], "Vincula reuniones y acuerdos a cada proyecto. La gestión de actas está en fase piloto."],
+    "ism-docflow": [["DMS"], "Piloto de gestión documental para compartir, revisar y controlar versiones por proyecto."],
+    "ism-stock": [["IMS", "WMS"], "Controla el inventario y registra entradas, salidas y traslados entre bodegas."],
+    "ism-careops": [["PM", "ARS"], "Coordina las agendas de profesionales de salud, las reservas de pacientes y las visitas a domicilio."],
+    "ism-reservas": [["ARS"], "Publica tu disponibilidad y permite que tus clientes reserven horas en línea."],
+    "ism-configurador": [["CPQ"], "Configura servicios, calcula precios y prepara cotizaciones en UF."],
+    "ism-asistente": [["GSS"], "Orienta la venta con preguntas que ayudan al cliente a elegir un servicio."],
+    "ism-boutique": [["PIM", "IMS"], "Gestiona fichas de productos y existencias para tu comercio electrónico, con venta asistida por WhatsApp."],
+    "ism-presencia-digital": [["CMS"], "Presenta tu negocio en la web. Con el módulo opcional de contenidos puedes editar y publicar tus páginas."]
+  };
+  const services = {
+    "desarrollo-implementacion": {
+      heading: "Tres soluciones para empezar",
+      message: "¿Qué necesitas resolver primero? Elige el punto de partida que más le sirva a tu negocio.",
+      examples: [
+        { id: "ism-presencia-digital", text: "Una página web preparada para Google, con gestión de contenidos opcional para actualizar tus servicios." },
+        { id: "ism-reservas", text: "Una agenda online para que tus clientes elijan una hora libre y reserven sin intercambiar mensajes." },
+        { id: "ism-docflow", text: "Un piloto de gestión documental para compartir archivos y saber qué versión está en revisión." }
+      ]
+    },
+    "mantenimiento-evolucion": {
+      heading: "Cómo puede crecer tu sistema",
+      message: "Si tu negocio cambió, revisamos lo que ya funciona y definimos qué conviene ampliar.",
+      examples: [
+        { id: "ism-boutique", text: "Convierte tu vitrina web en un catálogo de comercio electrónico con fotos, precios y existencias por producto." },
+        { id: "ism-careops", text: "Amplía una agenda de salud para coordinar profesionales, pacientes y visitas a domicilio." },
+        { id: "ism-configurador", text: "Sustituye las cotizaciones manuales por un cálculo basado en servicios, cantidades y reglas de precio." }
+      ]
+    },
+    "monitoreo-observabilidad": {
+      heading: "Qué vigilamos",
+      message: "Acordamos qué señales requieren atención y quién debe recibir el aviso cuando algo falla.",
+      examples: [
+        { icon: "monitor", name: "Disponibilidad", text: "Comprobamos si tu sitio y sus servicios responden desde fuera de tu red." },
+        { icon: "clock-3", name: "Tiempos de respuesta", text: "Medimos qué pantallas o consultas se vuelven lentas y en qué horarios ocurre." },
+        { icon: "chart-no-axes-combined", name: "Errores y alertas", text: "Identificamos fallos repetidos y definimos cuándo avisar al equipo responsable." }
+      ]
+    },
+    "respaldo-continuidad": {
+      heading: "Cómo preparamos la recuperación",
+      message: "¿Cuánto tiempo puedes operar sin tu sistema? Esa respuesta orienta la frecuencia de las copias y el orden de recuperación.",
+      examples: [
+        { icon: "database", name: "Copias de datos y archivos", text: "Definimos qué respaldar, con qué frecuencia y cuánto tiempo conservar cada copia." },
+        { icon: "server", name: "Pruebas de restauración", text: "Recuperamos una copia en un entorno de prueba y verificamos que la información se pueda usar." },
+        { icon: "route", name: "Plan de continuidad", text: "Documentamos qué servicio restablecer primero y quién valida la vuelta a la operación." }
+      ]
+    },
+    "ciberseguridad-proteccion": {
+      heading: "Qué protegemos",
+      message: "Revisamos dónde está la información sensible de tu negocio y quién necesita acceder a ella.",
+      examples: [
+        { icon: "users-round", name: "Cuentas y permisos", text: "Revisamos accesos por función y retiramos permisos que ya no corresponden." },
+        { icon: "shield-check", name: "Protección de aplicaciones", text: "Revisamos la configuración de seguridad de formularios, sesiones y paneles de administración." },
+        { icon: "search-check", name: "Registro de actividad", text: "Definimos qué accesos y cambios sensibles deben quedar registrados para investigar incidentes." }
+      ]
+    },
+    "soporte-gestion": {
+      heading: "Cómo atendemos a tu equipo",
+      message: "Tu equipo necesita saber a quién acudir cuando tiene una duda o cuando una falla detiene el trabajo.",
+      examples: [
+        { icon: "messages-square", name: "Asistencia a usuarios", text: "Acompañamos al usuario paso a paso para resolver dudas sobre tareas concretas." },
+        { icon: "settings", name: "Resolución de incidencias", text: "Clasificamos el problema por su impacto, asignamos un responsable y comunicamos los avances." },
+        { icon: "list-checks", name: "Seguimiento y cierre", text: "Confirmamos la solución con quien pidió ayuda y documentamos lo aprendido para futuras consultas." }
+      ]
+    }
+  };
+  const grid = capabilities.querySelector(".service-showcase-grid");
+  const back = capabilityPanel.querySelector(".cap-back");
+  const list = capabilityPanel.querySelector("ul");
+  const configure = capabilityPanel.querySelector("[data-configurator-link]");
+  const links = new Map([...document.querySelectorAll("#navSolutions [data-solution]")].map(link => [link.dataset.solution, link]));
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("motion-reduced");
+  let origin;
+  let expansion;
+
+  function reveal(element) {
+    const rect = element.getBoundingClientRect();
+    const offset = getSectionAnchorOffset();
+    if (rect.top < offset || rect.bottom > innerHeight) {
+      window.scrollTo({ top: scrollY + rect.top - Math.max(offset, (innerHeight - rect.height) / 2),
+        behavior: reduced() || Math.abs(rect.top) > innerHeight ? "instant" : "smooth" });
+    }
+  }
+
+  function openCapability(card, chosen) {
+    const service = services[card.dataset.service];
+    const catalog = chosen !== undefined;
+    const title = card.querySelector(".service-showcase-title").textContent.trim();
+    if (expansion) {
+      expansion.onfinish = null;
+      expansion.cancel();
+      expansion = null;
+    }
+    if (origin) {
+      capabilityPanel.hidden = true;
+      capabilities.classList.remove("has-detail");
+      origin.setAttribute("aria-expanded", "false");
+    }
+    const bounds = grid.getBoundingClientRect();
+    const source = card.getBoundingClientRect();
+    origin = card;
+    card.setAttribute("aria-expanded", "true");
+    capabilityPanel.querySelector("img").src = card.querySelector("img").src;
+    capabilityPanel.querySelector("#capTitle").textContent = catalog ? "Soluciones ISM" : title;
+    capabilityPanel.querySelector("p").textContent = catalog
+      ? "Conoce los sistemas que podemos adaptar a tu negocio, desde tu primera página web hasta la gestión de clientes y proyectos."
+      : service.message;
+    const family = chosen && links.get(chosen).parentElement;
+    capabilityPanel.querySelector(".cap-systems h3").textContent = family
+      ? family.querySelector("b").textContent : catalog ? "Todas las soluciones" : service.heading;
+    const examples = !catalog ? service.examples : family
+      ? [...family.querySelectorAll("[data-solution]")].map(link => ({ id: link.dataset.solution }))
+      : Object.keys(systems).map(id => ({ id }));
+    list.classList.toggle("is-focused", examples.length <= 3);
+    list.replaceChildren(...examples.map(example => {
+      const item = document.createElement("li");
+      const link = links.get(example.id);
+      const icon = link ? link.firstElementChild.cloneNode(true) : document.createElement("i");
+      if (!link) icon.dataset.lucide = example.icon;
+      icon.setAttribute("aria-hidden", "true");
+      const name = document.createElement("strong");
+      name.textContent = link ? link.textContent.trim() : example.name;
+      item.append(icon, name);
+      if (link) {
+        const label = document.createElement("small");
+        const codes = systems[example.id][0];
+        label.textContent = codes.join(" + ");
+        label.title = codes.map(code => code + " — " + categories[code]).join("\n");
+        item.append(label);
+      }
+      const summary = document.createElement("span");
+      summary.textContent = example.text || systems[example.id][1];
+      item.append(summary);
+      if (chosen && example.id === chosen) item.classList.add("is-chosen");
+      return item;
+    }));
+    window.lucide?.createIcons();
+
+    capabilities.classList.add("has-detail");
+    capabilities.setAttribute("aria-labelledby", "capTitle");
+    capabilityPanel.hidden = false;
+    back.focus({ preventScroll: true });
+    if (bounds.width && !reduced() && capabilityPanel.animate) {
+      // Los extremos se abren hacia dentro y las columnas centrales hacia ambos lados.
+      const center = (source.left + source.width / 2 - bounds.left) / bounds.width;
+      const left = center < 1/3 ? 0 : Math.max(0, source.left - bounds.left) * 100 / bounds.width;
+      const right = center > 2/3 ? 0 : Math.max(0, bounds.right - source.right) * 100 / bounds.width;
+      const compact = source.width > bounds.width * .9;
+      expansion = capabilityPanel.animate([
+        { clipPath: `inset(0 ${right}% ${compact ? 60 : 0}% ${left}% round 18px)`, opacity: .35 },
+        { clipPath: "inset(0 0 0 0 round 18px)", opacity: 1 }
+      ], { duration: 330, easing: "cubic-bezier(.42,0,.24,1)", fill: "both" });
+    }
+    reveal(capabilityPanel);
+  }
+
+  function closeCapability(restore = true) {
+    if (!origin) return;
+    if (expansion && !reduced()) {
+      if (expansion.playbackRate < 0) return;
+      expansion.onfinish = () => finishClose(restore);
+      expansion.reverse();
+    } else {
+      finishClose(restore);
+    }
+  }
+
+  function finishClose(restore) {
+    expansion?.cancel();
+    expansion = null;
+    capabilityPanel.hidden = true;
+    capabilities.classList.remove("has-detail");
+    capabilities.setAttribute("aria-labelledby", "servicios-title");
+    origin.setAttribute("aria-expanded", "false");
+    if (restore) {
+      origin.focus({ preventScroll: true });
+      reveal(origin);
+    }
+    origin = null;
+  }
+
+  grid.querySelectorAll("[data-service]").forEach(card => {
+    card.addEventListener("click", () => openCapability(card));
+  });
+  capabilityPanel.querySelectorAll(".cap-back").forEach(button => {
+    button.addEventListener("click", () => closeCapability());
+  });
+  capabilities.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeCapability();
+  });
+  document.querySelectorAll('a[href="#servicios"]').forEach(link => {
+    link.addEventListener("click", () => {
+      if (link.hasAttribute("data-solution")) openCapability(grid.querySelector("[data-service]"), link.dataset.solution);
+      else closeCapability(false);
+    });
+  });
+}
+
 // CONFIGURADOR DE SERVICIOS
 // Solo el CTA Configurar este servicio abre la confirmación.
 const configuratorLinks = document.querySelectorAll("[data-configurator-link]");
