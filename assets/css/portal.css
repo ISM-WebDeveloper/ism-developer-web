@@ -104,7 +104,15 @@
   background:#081523fa;box-shadow:0 20px 48px #02081766
 }
 #navSolutions{left:-100px}
-#navPortal{right:0;width:295px}
+#navPortal{right:0;width:360px;padding:4px 16px;background:#0b1a2b;border-color:#263c50;border-radius:12px}
+#navPortal a{
+  display:grid;grid-template-columns:24px 1fr 18px;gap:14px;align-items:center;
+  padding:18px 6px;color:#f4f8fc;font-size:16px;font-weight:700;border-radius:0
+}
+#navPortal a+a{border-top:1px solid #293d50}
+#navPortal svg{width:100%;height:auto;stroke-width:1.7;color:#41d5ff}
+#navPortal small{display:block;margin-top:3px;font-size:13px;color:#bfd0df;font-weight:400}
+#navPortal a:is(:hover,:focus-visible){color:#41d5ff;background:transparent}
 .nav-panel>div+div{border-left:1px solid #7dd3fc30;padding-left:14px;margin-left:14px}
 .nav-panel strong{display:block;padding:8px 12px;color:#72dcfa;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .nav-panel a{
@@ -114,7 +122,6 @@
 .nav-panel a::after{display:none}
 .nav-panel a:is(:hover,:focus-visible){background:#38bdf815;color:#72dcfa;box-shadow:none}
 #navSolutions a:last-child{color:#72dcfa}
-.nav-panel small{display:block;color:#afc3d6;font-size:13px;font-weight:400;margin-top:4px}
 @media(min-width:1025px){
   .nav-access{position:absolute;right:96px}
   .scrolled .nav-access{right:254px}
@@ -140,4 +147,7 @@
   }
   .nav-panel>div+div{margin:8px 0 0;padding:8px 0 0;border:0;border-top:1px solid #7dd3fc30}
   .nav-panel strong{font-size:11px}
+  #primaryNav #navPortal:not([hidden]){padding:2px 12px;background:#0b1a2b}
+  #navPortal a{grid-template-columns:20px 1fr 16px;gap:10px;padding:15px 0;font-size:14px}
+  #navPortal small{font-size:12px}
 }
