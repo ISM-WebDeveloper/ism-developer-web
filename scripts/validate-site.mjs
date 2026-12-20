@@ -1,9 +1,15 @@
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (relativePath) => readFileSync(join(root, relativePath), "utf8");
+const redirects = new Set(JSON.parse(read("vercel.json")).redirects.map(route => route.source));
+const solutionFiles = readdirSync(join(root, "soluciones"), { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && !redirects.has(`/soluciones/${entry.name}/`))
+    .map(entry => `soluciones/${entry.name}/index.html`);
 const htmlFiles = [
+    ...solutionFiles,
     "404.html",
     "index.html",
     "servicios.html",
@@ -18,6 +24,7 @@ const htmlFiles = [
     "soluciones/ism-boutique/index.html"
 ];
 const indexableFiles = new Set([
+    ...solutionFiles,
     "index.html",
     "portafolio.html",
     "privacidad.html",
@@ -27,8 +34,8 @@ const indexableFiles = new Set([
 const errors = [];
 const warnings = [];
 const metadata = [];
+let homeSolutions;
 
-const read = (relativePath) => readFileSync(join(root, relativePath), "utf8");
 const lineNumber = (content, offset) => content.slice(0, offset).split("\n").length;
 const getAttribute = (attributes, name) => {
     const match = attributes.match(new RegExp(`\\b${name}\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')`, "i"));
@@ -135,7 +142,10 @@ for (const file of htmlFiles) {
         const src = getAttribute(attributes, "src");
         if (type === "application/ld+json") {
             try {
-                JSON.parse(match[2]);
+                const data = JSON.parse(match[2]);
+                if (file === "index.html" && data["@graph"]) {
+                    homeSolutions = data["@graph"].find(item => item["@id"] === "https://www.ismdeveloper.cl/#soluciones-ism");
+                }
             } catch (error) {
                 report(errors, file, `JSON-LD inválido: ${error.message}`);
             }
@@ -244,20 +254,25 @@ for (const requiredType of ["WebSite", "ProfessionalService", "Service", "Person
     }
 }
 
-const sitemap = read("sitemap.xml");
-for (const cleanUrl of [
-    "https://www.ismdeveloper.cl/",
-    "https://www.ismdeveloper.cl/portafolio.html",
-    "https://www.ismdeveloper.cl/privacidad.html",
-    "https://www.ismdeveloper.cl/guia-web/"
-]) {
-    if (!sitemap.includes(`<loc>${cleanUrl}</loc>`)) {
-        report(errors, "sitemap.xml", `falta ${cleanUrl}.`);
+const sitemapUrls = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+const listedSolutions = new Set(homeSolutions?.itemListElement?.map(entry => entry.item?.url));
+if (homeSolutions?.numberOfItems !== solutionFiles.length || homeSolutions?.itemListElement?.length !== solutionFiles.length) {
+    report(errors, "index.html", "el número de soluciones en JSON-LD no coincide con las fichas públicas.");
+}
+const expectedUrls = new Set();
+for (const { file, canonical } of metadata.filter(entry => indexableFiles.has(entry.file))) {
+    const url = "https://www.ismdeveloper.cl/" + file.replace(/index\.html$/, "");
+    expectedUrls.add(url);
+    if (canonical !== url) report(errors, file, `la URL canónica debe ser ${url}.`);
+    if (solutionFiles.includes(file) && !listedSolutions.has(url)) {
+        report(errors, "index.html", `falta ${url} en los datos estructurados de soluciones.`);
     }
+    if (!sitemapUrls.includes(url)) report(errors, "sitemap.xml", `falta ${url}.`);
 }
-if (/\/servicios\/|\/proyectos\//.test(sitemap)) {
-    report(errors, "sitemap.xml", "incluye rutas que no pertenecen a la arquitectura actual.");
+for (const url of sitemapUrls) {
+    if (!expectedUrls.has(url)) report(errors, "sitemap.xml", `URL fuera del catálogo indexable: ${url}.`);
 }
+if (new Set(sitemapUrls).size !== sitemapUrls.length) report(errors, "sitemap.xml", "hay URLs duplicadas.");
 
 const robots = read("robots.txt");
 if (!robots.includes("Sitemap: https://www.ismdeveloper.cl/sitemap.xml")) {

@@ -1317,7 +1317,12 @@ function selectProject(id, options = {}) {
 
     document.documentElement.style.setProperty("--accent", project.accent);
     document.documentElement.style.setProperty("--accent-rgb", project.accentRgb);
-    document.title = `${project.name} | Portafolio ISM | ISM Developer`;
+    if (!options.initial || rawRequestedProject) {
+        document.title = `${project.name} | Portafolio ISM | ISM Developer`;
+        const url = new URL(window.location.href);
+        url.searchParams.set("proyecto", project.id);
+        window.history.replaceState({ project: project.id }, "", url);
+    }
     document.getElementById("projectType").textContent = project.type;
     document.getElementById("projectTitle").textContent = project.name;
     document.getElementById("projectSummary").textContent = project.summary;
@@ -1349,9 +1354,6 @@ function selectProject(id, options = {}) {
     renderCommercial(project);
     setSlide(0);
 
-    const url = new URL(window.location.href);
-    url.searchParams.set("proyecto", project.id);
-    window.history.replaceState({ project: project.id }, "", url);
     document.body.classList.remove("sidebar-open");
 
     if (window.lucide) window.lucide.createIcons();
