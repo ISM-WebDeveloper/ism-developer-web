@@ -32,12 +32,6 @@ for (const name of css) {
         filename: relative,
         code: fs.readFileSync(path.join(root, relative)),
         minify: true,
-        // The previous hero classes are retired. Keep the shared stylesheet intact for all other sections.
-        unusedSymbols: name === "style" ? [
-            "hero", "hero-human", "hero-content", "hero-title-main", "hero-title-accent",
-            "hero-text", "hero-trust-list", "hero-trust-card", "hero-secondary-cta", "hero-portrait",
-            "hero-kicker", "hero-actions", "hero-primary-cta", "hero-cta-arrow"
-        ] : [],
         targets: { chrome: 109 << 16, firefox: 115 << 16, safari: 16 << 16 },
         errorRecovery: false,
     });
@@ -56,7 +50,7 @@ for (const name of js) {
 }
 
 let html = fs.readFileSync(path.join(root, "src/index.home.html"), "utf8");
-const cssVersions = { style: "3.0.43", "hero-carousel": "1.6.0", portal: "3.0.42" };
+const cssVersions = { "hero-carousel": "1.5.10", portal: "3.0.42" };
 for (const name of css) {
     const version = cssVersions[name] ?? "3.0.41";
     html = html.replace(
@@ -65,7 +59,7 @@ for (const name of css) {
     );
 }
 for (const name of js) {
-    const version = name === "hero-carousel" ? "1.6.0" : "3.0.41";
+    const version = name === "hero-carousel" ? "1.5.5" : "3.0.41";
     html = html.replace(
         new RegExp(`assets/js/${name}\\.js\\?v=[^" ]+`, "g"),
         `assets/js/${name}.min.js?v=${version}`,

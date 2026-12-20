@@ -6,7 +6,6 @@ src/
 *.md
 *.ps1
 *.txt
-!assets/fonts/LICENSE-Manrope.txt
 cspell.json
 server.mjs
 reuniones/

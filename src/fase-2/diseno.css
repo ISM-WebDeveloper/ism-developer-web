@@ -82,7 +82,7 @@ p.lead{font-size:clamp(21px,1.8vw,27px);color:var(--ink);letter-spacing:-.03em;f
 #pop-portal{width:390px;left:auto;right:calc((100% - var(--wrap))/2);padding:6px 25px 14px;border-radius:0 0 14px 14px}
 section[id]{scroll-margin-top:var(--nav)}
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:100%;overflow:hidden;background:#040d17;touch-action:pan-y pinch-zoom}
-.portada{position:relative;isolation:isolate;grid-area:1/1;background:#08182a;display:grid;grid-template-columns:100%;min-height:min(clamp(539px,43.6vw,670px),var(--alto-disponible))}
+.portada{position:relative;isolation:isolate;grid-area:1/1;background:#08182a;display:grid;grid-template-columns:100%;min-height:clamp(539px,43.6vw,670px)}
 .portada[inert]{opacity:0;visibility:hidden;pointer-events:none}
 .gestion{background:#040d17}
 .panorama,.escena,.pizarra{position:absolute;inset:0;z-index:-1;overflow:hidden}
@@ -127,9 +127,6 @@ em{color:var(--aqua);font-style:normal}
 .meter button:after{content:"";height:34px;width:4px;background:#91aabc99;box-shadow:0 0 5px #06152180;border-radius:3px}
 .meter [aria-pressed=true]:after,.meter button:hover:after{background:var(--aqua)}
 @media(min-width:761px){
-  /* La cabecera incluye un borde de 1px. El contenido puede crecer si necesita más espacio. */
-  .hero{--alto-disponible:calc(100svh - var(--nav) - 1px)}
-  .gestion .heroInside{padding-top:clamp(20px,20svh - 100px,min(4.5vw,78px))}
   .gestion:after{content:"";position:absolute;inset:0 0 0 auto;width:7%;background:linear-gradient(90deg,transparent,#040d17ad);pointer-events:none}
 }
 .logos{background:#fff;border-bottom:1px solid var(--line)}
@@ -263,7 +260,6 @@ aside .btn{margin-top:24px}
 }
 @media(max-width:1210px){
   :root{--wrap:91%}
-  :is(.tiempo,.web) .beneficios{width:auto}
   .slider{right:0}
   :is(.tiempo,.web) .pitch{margin-right:1vw}
   #principal,.tools{gap:15px;font-size:13px}
@@ -283,13 +279,14 @@ aside .btn{margin-top:24px}
   #movil{display:flex;flex-direction:column;padding:13px 5% 26px}
   #movil a{padding:14px 0;font-weight:700;border-bottom:1px solid var(--line);justify-content:space-between}
   .lock{overflow:hidden}
-  .portada{min-height:min(510px,var(--alto-disponible))}
+  .portada{min-height:510px}
   .datos{padding-inline:6%;grid-template-columns:repeat(2,31%)}
   .pizarra:after{--edge:35%}
   .pizarra img{height:calc(50vw - 4px);position:absolute;top:46%;transform:translateY(-50%);mask-image:linear-gradient(0deg,transparent,black 27% 83%,transparent)}
   .tiempo .escena img{object-position:78% 15%}
   .panelDatos :is(h2,h3){font-size:2.7vw}
   .beneficios li{font-size:11px}
+  :is(.tiempo,.web) .beneficios{width:auto}
   :is(.tiempo,.web) .heroInside{padding:56px 1.8% 118px}
   .hero .pitch h2{font-size:3.65vw}
   .hero h1{font-size:5.7vw}
@@ -312,17 +309,6 @@ aside .btn{margin-top:24px}
   .footgrid{grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:17px}
   .footgrid a:not(.brand){font-size:13px}
   .orient .btn{gap:9px}
-}
-@media(min-width:761px) and (max-height:660px){
-  .panorama img{object-position:center 20%}
-  .hero h1{font-size:min(5.16vw,11svh)}
-  .hero .eyebrow{margin-bottom:16px}
-  .hero .pitch p{margin-top:16px;line-height:1.5}
-  .hero .pitch .actions{margin-top:20px}
-  .heroInside .beneficios{bottom:5svh}
-  .heroInside{padding-bottom:100px}
-  .hero .pitch h2{font-size:min(3.55vw,8svh)}
-  :is(.tiempo,.web) .heroInside{padding-block:40px 70px}
 }
 @media(max-width:760px){
   :root{--nav:68px;--wrap:89%}

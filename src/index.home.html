@@ -46,7 +46,7 @@
     <link rel="stylesheet" href="assets/css/accessibility.css?v=2.1.1" />
     <link rel="stylesheet" href="assets/css/portal.css?v=3.0.42" />
     <link rel="stylesheet" href="assets/css/mobile-layout.css?v=1.0.0" />
-    <link rel="stylesheet" href="assets/css/hero-carousel.css?v=1.6.0" />
+    <link rel="stylesheet" href="assets/css/hero-carousel.css?v=1.5.10" />
 
     <!-- LUCIDE ICONS -->
     <script src="assets/vendor/lucide-index.min.js?v=3" defer></script>
@@ -267,95 +267,135 @@
             </button>
         </nav>
 
-        <section id="destacados" class="ism-hero" aria-label="Presentación" aria-roledescription="carrusel">
-            <div class="portada gestion" id="panel-gestion" role="tabpanel" aria-labelledby="tab-gestion">
-                <div class="panorama">
-                    <img width="1280" height="720" src="assets/img/ignaciodesarrollador.webp" alt="" fetchpriority="high">
+        <section class="hero hero-human" aria-labelledby="hero-title" data-hero-slide>
+        
+            <div class="hero-content">
+                        
+                <h1 id="hero-title">
+                    <span class="hero-title-main">Software de gestión</span>
+                    <span class="hero-title-accent">para ordenar tu operación</span>
+                </h1>
+        
+                <p class="hero-text">
+                    Desarrollamos sistemas a medida y automatizamos procesos para que tu equipo centralice
+                    la información, reduzca tareas manuales y pueda seguir cada etapa de su operación.
+                </p>
+
+                <div class="hero-actions" aria-label="Acciones principales">
+                    <a href="#contacto" class="btn-primary hero-primary-cta">
+                        <span>Evaluar mi proyecto</span>
+                    </a>
+                    <a href="#proyectos" class="btn-secondary hero-secondary-cta">
+                        <span>Ver proyectos reales</span>
+                    </a>
                 </div>
-                <div class="heroInside">
-                    <div class="pitch">
-                        <div class="eyebrow">ISM Developer Studio · Chile</div>
-                        <h1 id="hero-title">Software de gestión<br><em>para tu empresa.</em></h1>
-                        <p>Centraliza clientes, proyectos y operaciones con software a medida y procesos automatizados.</p>
-                        <div class="actions">
-                            <a class="btn primary" href="#servicios">Explorar soluciones<i data-lucide="arrow-right" width="19" height="19" aria-hidden="true"></i></a>
-                            <a class="btn ghost" href="#proyectos">Ver proyectos<i data-lucide="arrow-right" width="19" height="19" aria-hidden="true"></i></a>
-                        </div>
+        
+                <div class="hero-trust-list" aria-label="Compromisos de ISM Developer">
+                    <div class="hero-trust-card">
+                        <i data-lucide="settings" aria-hidden="true"></i>
+                        <span>Soluciones a medida</span>
                     </div>
-                    <ul class="beneficios">
-                        <li><i data-lucide="settings" width="19" height="19" aria-hidden="true"></i>Soluciones a medida</li>
-                        <li><i data-lucide="clock-3" width="19" height="19" aria-hidden="true"></i>Respuesta en 48 hrs hábiles</li>
-                        <li><i data-lucide="messages-square" width="19" height="19" aria-hidden="true"></i>Atención cercana</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="portada tiempo" id="panel-tiempo" role="tabpanel" aria-labelledby="tab-tiempo" inert>
-                <div class="escena">
-                    <img width="1782" height="883" data-hero-image="assets/img/ISM_Hero02_Fondo_Familia.webp" alt="" fetchpriority="low">
-                </div>
-                <div class="heroInside">
-                    <div class="pitch">
-                        <h2>Digitaliza tu negocio.<br><em>Recupera tu tiempo.</em></h2>
-                        <p>Automatiza procesos, respuestas y tareas repetitivas para dedicar más tiempo a quienes nos importan.</p>
-                        <div class="actions">
-                            <a class="btn primary" href="#servicios">Conoce nuestras soluciones<i data-lucide="arrow-right" width="19" height="19" aria-hidden="true"></i></a>
-                        </div>
+
+                    <div class="hero-trust-card">
+                        <i data-lucide="clock-3" aria-hidden="true"></i>
+                        <span>Respuesta en 48 hrs hábiles</span>
                     </div>
-                    <ul class="beneficios">
-                        <li><i data-lucide="clock-3" width="19" height="19" aria-hidden="true"></i>Más tiempo con tu familia</li>
-                        <li><i data-lucide="sparkles" width="19" height="19" aria-hidden="true"></i>Menos estrés</li>
-                        <li><i data-lucide="workflow" width="19" height="19" aria-hidden="true"></i>Menos tareas manuales</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="portada datos" id="panel-datos" role="tabpanel" aria-labelledby="tab-datos" inert>
-                <div class="panelDatos"><h2>Ordena tu gestión.<br><em>Crece con rumbo.</em></h2>
-                    <p>Reúne tus clientes, ventas y procesos en un solo lugar para direccionar la evolución de tu negocio.</p>
-                    <ul class="beneficios">
-                        <li><i data-lucide="database" width="19" height="19" aria-hidden="true"></i>Datos en un solo lugar</li>
-                        <li><i data-lucide="calendar-check" width="19" height="19" aria-hidden="true"></i>Seguimiento mensual</li>
-                    </ul>
-                </div>
-                <figure class="pizarra">
-                    <img width="1780" height="883" data-hero-image="assets/img/hero-gestion-mensual.webp" alt="" fetchpriority="low">
-                    <figcaption>Datos ilustrativos</figcaption>
-                </figure>
-                <div class="panelDatos"><h3>Decide con datos.<br><em>Y obtén resultados.</em></h3>
-                    <p>Compara tus resultados y descubre dónde enfocar tu tiempo para dar el próximo paso.</p>
-                    <ul class="beneficios">
-                        <li><i data-lucide="target" width="19" height="19" aria-hidden="true"></i>Metas claras</li>
-                        <li><i data-lucide="trending-up" width="19" height="19" aria-hidden="true"></i>Decisiones informadas</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="portada web" id="panel-web" role="tabpanel" aria-labelledby="tab-web" inert>
-                <div class="escena">
-                    <img width="1024" height="768" data-hero-image="assets/img/hero-visibilidad-web.webp" alt="" fetchpriority="low">
-                </div>
-                <div class="heroInside">
-                    <div class="pitch">
-                        <h2>Convierte búsquedas<br><em>en nuevos clientes.</em></h2>
-                        <p>Diseñamos tu sitio web para que quienes buscan tus servicios en Google puedan ver tu trabajo y pedirte una cotización por WhatsApp.</p>
-                        <div class="actions">
-                            <a class="btn primary" href="configurador/?producto=ism-presencia-digital" data-track-event="solution_contact_click" data-track-category="conversion" data-track-label="Hero visibilidad" target="_blank" rel="noopener noreferrer">Cotizar mi sitio web en UF<i data-lucide="arrow-up-right" width="19" height="19" aria-hidden="true"></i></a>
-                        </div>
+
+                    <div class="hero-trust-card">
+                        <i data-lucide="messages-square" aria-hidden="true"></i>
+                        <span>Atención cercana</span>
                     </div>
-                    <ul class="beneficios">
-                        <li><i data-lucide="target" width="19" height="19" aria-hidden="true"></i>SEO inicial</li>
-                        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>Sitio indexable en Google</li>
-                        <li><i data-lucide="messages-square" width="19" height="19" aria-hidden="true"></i>Contacto directo</li>
-                    </ul>
                 </div>
             </div>
-            <div class="slider" role="group" aria-label="Portadas destacadas">
-                <div class="meter" role="tablist" aria-label="Elegir portada">
-                    <button role="tab" id="tab-gestion" aria-controls="panel-gestion" tabindex="0" data-slide="0" aria-label="1 de 4. Software de gestión para tu empresa." aria-selected="true"></button>
-                    <button role="tab" id="tab-tiempo" aria-controls="panel-tiempo" tabindex="-1" data-slide="1" aria-label="2 de 4. Digitaliza tu negocio. Recupera tu tiempo." aria-selected="false"></button>
-                    <button role="tab" id="tab-datos" aria-controls="panel-datos" tabindex="-1" data-slide="2" aria-label="3 de 4. Ordena tu gestión. Crece con rumbo." aria-selected="false"></button>
-                    <button role="tab" id="tab-web" aria-controls="panel-web" tabindex="-1" data-slide="3" aria-label="4 de 4. Convierte búsquedas en nuevos clientes." aria-selected="false"></button>
+        
+            <div class="hero-portrait">
+                <img src="assets/img/ignaciodesarrollador.webp"
+                    alt="Ignacio de ISM Developer trabajando en desarrollo web y soluciones digitales"
+                    width="1280" height="720" fetchpriority="high" decoding="async">
+            </div>
+        
+        </section>
+
+        <section class="hero hero-benefit-slide" aria-labelledby="hero-time-title" data-hero-slide hidden inert>
+            <div class="hero-benefit-media" aria-hidden="true">
+                <img data-hero-image="assets/img/ISM_Hero02_Fondo_Familia.webp" alt=""
+                    width="1782" height="883" fetchpriority="low" decoding="async">
+            </div>
+            <ul class="hero-benefit-list" aria-label="Beneficios de digitalizar tu negocio">
+                <li><i data-lucide="clock-3" aria-hidden="true"></i>Más tiempo con tu familia</li>
+                <li><i data-lucide="sparkles" aria-hidden="true"></i>Menos estrés</li>
+                <li><i data-lucide="workflow" aria-hidden="true"></i>Menos tareas manuales</li>
+            </ul>
+            <div class="hero-content hero-benefit-copy">
+                <h2 id="hero-time-title">
+                    <span>Digitaliza tu negocio.</span>
+                    <span>Recupera tu tiempo.</span>
+                </h2>
+                <p class="hero-text">Automatiza procesos, respuestas y tareas repetitivas para dedicar más tiempo a quienes nos importan.</p>
+                <div class="hero-actions hero-benefit-actions">
+                    <a class="btn-primary hero-primary-cta" href="#servicios"><span>Conoce nuestras soluciones</span></a>
                 </div>
             </div>
         </section>
+
+        <section class="hero hero-growth-slide" aria-labelledby="hero-growth-title" data-hero-slide hidden inert>
+            <div class="hero-growth-panel">
+                <h2 id="hero-growth-title"><span>Ordena tu gestión.</span> <span>Crece con rumbo.</span></h2>
+                <p>Reúne tus clientes, ventas y procesos en un solo lugar para direccionar la evolución de tu negocio.</p>
+                <ul class="hero-benefit-list" aria-label="Beneficios para la gestión">
+                    <li><i data-lucide="database" aria-hidden="true"></i>Datos en un solo lugar</li>
+                    <li><i data-lucide="calendar-check" aria-hidden="true"></i>Seguimiento mensual</li>
+                </ul>
+            </div>
+
+            <figure class="hero-growth-media">
+                <img data-hero-image="assets/img/hero-gestion-mensual.webp" alt=""
+                    width="1780" height="883" fetchpriority="low" decoding="async">
+                <figcaption>Datos ilustrativos</figcaption>
+            </figure>
+
+            <div class="hero-growth-panel hero-growth-panel-end">
+                <h3><span>Decide con datos.</span> <span>Y obtén resultados.</span></h3>
+                <p>Compara tus resultados y descubre dónde enfocar tu tiempo para dar el próximo paso.</p>
+                <ul class="hero-benefit-list" aria-label="Beneficios para el crecimiento">
+                    <li><i data-lucide="target" aria-hidden="true"></i>Metas claras</li>
+                    <li><i data-lucide="trending-up" aria-hidden="true"></i>Decisiones informadas</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="hero hero-benefit-slide hero-visibility-slide" aria-labelledby="hero-visibility-title" data-hero-slide hidden inert>
+            <div class="hero-benefit-media" aria-hidden="true">
+                <img data-hero-image="assets/img/hero-visibilidad-web.webp" alt=""
+                    width="1024" height="768" fetchpriority="low" decoding="async">
+            </div>
+            <ul class="hero-benefit-list" aria-label="Qué incluye tu presencia digital">
+                <li><i data-lucide="target" aria-hidden="true"></i>SEO inicial</li>
+                <li><i data-lucide="messages-square" aria-hidden="true"></i>Contacto directo</li>
+            </ul>
+            <div class="hero-content hero-benefit-copy">
+                <h2 id="hero-visibility-title">
+                    <span>Haz visible tu negocio.</span>
+                    <span>Que te encuentren.</span>
+                </h2>
+                <p class="hero-text">Creamos tu sitio web y lo preparamos para Google, Bing y otros buscadores.</p>
+                <div class="hero-actions hero-benefit-actions">
+                    <a class="btn-primary hero-primary-cta" href="index.html?producto=ism-presencia-digital#contacto"
+                        data-track-event="solution_contact_click" data-track-category="conversion" data-track-label="Hero visibilidad">
+                        <span>Evaluar mi presencia digital</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="hero-carousel-controls" role="group" aria-label="Controles de la portada" data-hero-controls hidden>
+            <button type="button" data-hero-rotation aria-label="Pausar rotación automática">
+                <svg class="hero-carousel-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+                <svg class="hero-carousel-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>
+            </button>
+            <div class="hero-carousel-dots" data-hero-dots role="group" aria-label="Elegir diapositiva"></div>
+            <span class="sr-only" data-hero-status aria-live="polite" aria-atomic="true"></span>
+        </div>
     </header>
 
     <main id="contenido" tabindex="-1">
@@ -1659,7 +1699,7 @@
     </footer>
 
     <script src="assets/js/script.js?v=3.0.16" defer></script>
-    <script src="assets/js/hero-carousel.js?v=1.6.0" defer></script>
+    <script src="assets/js/hero-carousel.js?v=1.5.5" defer></script>
     <script src="assets/js/accessibility.js?v=2.0.24" defer></script>
 </body>
 
