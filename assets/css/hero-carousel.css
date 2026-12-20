@@ -179,11 +179,11 @@
 
 .hero-growth-panel { position: relative; z-index: 1; align-self: center; }
 .hero-growth-panel-end { grid-column: 2; text-align: right; }
-.hero-growth-panel h2 { font-size: clamp(27px, 2.4vw, 42px); line-height: 1.15; }
-.hero-growth-panel h3 { font-size: clamp(22px, 2.2vw, 34px); line-height: 1.2; }
-.hero-growth-panel p { margin: 14px 0 18px; color: #dbeafe; line-height: 1.55; }
-.hero-growth-panel-end p { max-width: 29ch; margin-inline-start: auto; }
-.hero-growth-panel-end .hero-benefit-list { justify-content: flex-end; }
+.hero-growth-panel :is(h2, h3) { font-size: clamp(18px, 2.35vw, 42px); line-height: 1.15; }
+.hero-growth-panel p { max-width: 30ch; margin: 14px 0 18px; color: #dbeafe; line-height: 1.55; text-wrap: balance; }
+.hero-growth-panel-end p { margin-inline-start: auto; }
+.hero-growth-panel .hero-benefit-list { flex-direction: column; align-items: flex-start; }
+.hero-growth-panel-end .hero-benefit-list { align-items: flex-end; }
 
 .hero-carousel-controls {
     position: absolute;
@@ -249,6 +249,15 @@
 [data-hero-rotation]:not([data-paused]) .hero-carousel-play { display: none; }
 
 @media (min-width: 781px) {
+    /* Ambos lados comparten las filas de título, descripción y beneficios. */
+    .hero-growth-slide { grid-template-rows: auto auto auto; }
+    .hero-growth-panel {
+        display: grid;
+        grid-row: 1 / 4;
+        grid-template-rows: auto 1fr auto;
+        grid-template-rows: subgrid;
+        align-self: stretch;
+    }
     .hero-growth-media { overflow: hidden; }
     .hero-growth-media img {
         object-position: center top;
@@ -306,9 +315,14 @@
     }
 }
 
+@media (min-width: 781px) and (max-width: 860px) {
+    .hero-growth-panel .hero-benefit-list li { font-size: 11px; padding-inline: 6px; }
+}
+
 @media (max-width: 780px) {
     .hero-growth-slide {
         grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, clamp(128px, 41vw, 220px)) auto;
         justify-items: center;
         gap: 14px;
         padding: 108px 5% 56px;
@@ -316,8 +330,9 @@
 
     .hero-growth-panel, .hero-growth-panel-end { grid-column: auto; text-align: center; }
     .hero-growth-panel p { max-width: 42ch; margin: 7px auto 10px; font-size: 14px; }
-    .hero-growth-panel .hero-benefit-list { justify-content: center; }
-    .hero-growth-media { position: relative; width: min(100%, 560px); height: clamp(128px, 41vw, 220px); overflow: hidden; border-radius: 12px; }
+    .hero-growth-panel :is(h2, h3) { font-size: clamp(22px, 6vw, 27px); }
+    .hero-growth-panel .hero-benefit-list { align-items: center; }
+    .hero-growth-media { position: relative; width: min(100%, 560px); height: 100%; overflow: hidden; border-radius: 12px; }
     .hero-growth-media::after { background: linear-gradient(0deg, #08182a, transparent 44%); }
     .hero-growth-media figcaption { bottom: 5px; }
 
@@ -340,6 +355,13 @@
 
     .hero-benefit-slide > .hero-benefit-list { justify-content: center; margin-bottom: 18px; }
     .hero-benefit-actions { margin-top: 14px; }
+}
+
+@media (min-width: 701px) and (max-width: 780px) {
+    .hero-growth-slide { padding-top: 138px; gap: 8px; }
+    .hero-growth-panel :is(h2, h3) { font-size: 22px; }
+    .hero-growth-panel .hero-benefit-list { gap: 4px; }
+    .hero-growth-panel .hero-benefit-list li { padding-block: 2px; }
 }
 
 @media (max-width: 600px) {
