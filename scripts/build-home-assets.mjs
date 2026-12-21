@@ -11,8 +11,8 @@ const require = createRequire(import.meta.url);
 const { transform } = require("../apps/configurador-servicios/node_modules/lightningcss");
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
-const css = ["style", "premium-motion", "privacy-consent", "accessibility", "portal", "mobile-layout", "hero-carousel"];
-const js = ["script", "navigation", "reveal-compat", "privacy-consent", "analytics", "accessibility", "hero-carousel"];
+const css = ["style", "premium-motion", "privacy-consent", "accessibility", "portal", "mobile-layout", "hero-carousel", "system-terms"];
+const js = ["script", "navigation", "reveal-compat", "privacy-consent", "analytics", "accessibility", "hero-carousel", "system-terms"];
 let count = 0;
 // Immutable assets need distinct URLs even after a rollback.
 const versions = new Map();
@@ -20,7 +20,7 @@ const versions = new Map();
 function output(relative, data) {
     const destination = path.join(root, relative);
     const bytes = Buffer.from(data);
-    if (/^assets\/(?:css|js)\/(?:style|portal|script|hero-carousel|navigation|privacy-consent|site-layout)\.min\./.test(relative)) {
+    if (/^assets\/(?:css|js)\/(?:style|portal|script|hero-carousel|navigation|privacy-consent|site-layout|system-terms)\.min\./.test(relative)) {
         versions.set(relative, createHash("sha256").update(bytes).digest("hex").slice(0, 12));
     }
     if (check) {

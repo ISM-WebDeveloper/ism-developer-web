@@ -782,26 +782,6 @@ faqItems.forEach((item, index) => {
 const capabilities = document.getElementById("servicios");
 const capabilityPanel = document.getElementById("capabilityPanel");
 if (capabilities && capabilityPanel) {
-  const categories = {
-    APM: "Monitoreo del rendimiento de aplicaciones",
-    ITIM: "Monitoreo de infraestructura de TI",
-    BDR: "Respaldo y recuperación ante desastres",
-    IAM: "Gestión de identidades y accesos",
-    VM: "Gestión de vulnerabilidades",
-    ITSM: "Gestión de servicios de TI",
-    CRM: "Gestión de relaciones con clientes",
-    PMS: "Gestión de proyectos",
-    PSA: "Automatización de servicios profesionales",
-    DMS: "Gestión documental electrónica",
-    IMS: "Gestión de inventarios",
-    WMS: "Gestión de bodegas",
-    PM: "Gestión de la práctica profesional",
-    ARS: "Agenda y reserva de horas",
-    CPQ: "Configuración, precios y cotización",
-    GSS: "Sistema de venta guiada",
-    PIM: "Gestión de información de productos",
-    CMS: "Gestión de contenidos"
-  };
   const systems = {
     "ism-project": [["CRM", "PMS", "PSA"], "Centraliza clientes y proyectos y automatiza parte de la gestión de servicios profesionales."],
     "ism-meetflow": [["PMS", "DMS"], "Vincula reuniones y acuerdos a cada proyecto. La gestión de actas está en fase piloto."],
@@ -886,7 +866,6 @@ if (capabilities && capabilityPanel) {
   function categoryLabel(codes) {
     const label = document.createElement("small");
     label.textContent = codes.join(" + ");
-    label.title = codes.map(code => code + " — " + categories[code]).join("\n");
     return label;
   }
 

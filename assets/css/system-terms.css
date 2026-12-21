@@ -1,0 +1,35 @@
+button.ism-term, .contract-link abbr {
+  display:inline;
+  margin:0;
+  border:0;
+  padding:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  letter-spacing:inherit;
+  text-decoration:underline dotted;
+  text-underline-offset:3px;
+  cursor:help;
+}
+button.ism-term { position:relative }
+button.ism-term::after { content:"";position:absolute;inset:-5px -3px }
+button.ism-term:focus-visible { outline:2px solid currentColor;outline-offset:3px }
+.ism-tip {
+  position:fixed;
+  z-index:100000;
+  box-sizing:border-box;
+  width:min(320px,100vw - 20px);
+  max-height:calc(100dvh - 20px);
+  overflow:auto;
+  padding:14px 16px;
+  border:1px solid #31617c;
+  border-radius:12px;
+  background:#091b2c;
+  color:#d5e3f1;
+  box-shadow:0 10px 28px #01081555;
+  font:400 13px/1.45 Manrope,"Segoe UI",sans-serif;
+  text-align:left;
+}
+.ism-tip strong { display:block;color:white;margin-bottom:4px;font-weight:700 }
+.ism-tip b { color:#43d4ff;margin-right:5px }
+.ism-tip div+div { border-top:1px solid #274459;margin-top:10px;padding-top:10px }

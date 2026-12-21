@@ -39,7 +39,7 @@ export function buildSiteLayout({ root, html, versions, output, transform }) {
     const footer = absolute(html.match(/<footer class="footer premium-footer"[\s\S]*?<\/footer>/)[0]);
     const header = '<header class="site-top">\n' + nav + '\n</header>';
     const versioned = file => "/" + file + "?v=" + versions.get(file);
-    const resources = [
+    const sharedResources = [
         '<link rel="stylesheet" href="' + versioned(stylesheet) + '">',
         '<script src="' + versioned("assets/js/navigation.min.js") + '" defer></script>'
     ].join("\n");
@@ -54,6 +54,13 @@ export function buildSiteLayout({ root, html, versions, output, transform }) {
     ];
     for (const file of pages) {
         let page = read(file);
+        const hasTerms = page.includes("ficha-solucion.css") || file === "portafolio.html"
+            || file === "configurador/index.html" || file === "apps/configurador-servicios/index.html";
+        const resources = hasTerms ? [
+            sharedResources,
+            '<link rel="stylesheet" href="' + versioned("assets/css/system-terms.min.css") + '">',
+            '<script src="' + versioned("assets/js/system-terms.min.js") + '" defer></script>'
+        ].join("\n") : sharedResources;
         for (const [name, block] of Object.entries({ resources, header, footer })) {
             const start = "<!-- site:" + name + " -->";
             const end = "<!-- /site:" + name + " -->";

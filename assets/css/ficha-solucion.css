@@ -54,6 +54,18 @@ h2{font-size:clamp(25px,2.4vw,34px);line-height:1.17;letter-spacing:-.035em}
 .feature-note a{display:inline-flex;align-items:center;gap:6px;font-weight:700}
 .feature-note a svg{width:16px;height:16px}
 .feature-note a:hover{text-decoration:underline}
+.contract-link,.contract-options a{display:inline-flex;align-items:center;gap:8px;color:var(--aqua);font-weight:700}
+.contract-link{margin-top:12px;font-size:14px;line-height:1.4;text-wrap:balance}
+.contract-link:hover,.contract-options a:hover{text-decoration:underline;text-underline-offset:4px}
+.contract-options{scroll-margin-top:136px;border-top:1px solid var(--line);padding:36px 0}
+.contract-options h2{text-align:center;text-wrap:balance}
+.contract-options ul{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;margin:28px 0 0;padding:0}
+.contract-options li{display:flex;flex-direction:column;align-items:flex-start;padding-inline:clamp(14px,2vw,28px)}
+.contract-options li+li{border-left:1px solid var(--line)}
+.contract-options h3{display:flex;align-items:center;gap:10px;margin:0;font-size:18px;line-height:1.35;letter-spacing:-.02em}
+.contract-options h3 svg{width:24px;height:24px;color:var(--aqua);stroke-width:1.7}
+.contract-options p{font-size:15px;color:var(--muted);margin:12px 0 16px}
+.contract-options a{font-size:15px;margin-top:auto}
 .scope{background:#0b2135;border-left:3px solid var(--aqua);padding:23px 28px;border-radius:0 12px 12px 0}
 .scope h2,.related h2{font-size:20px}
 .scope p{color:var(--muted);margin:9px 0}
@@ -70,6 +82,9 @@ footer p{margin-right:auto}
 @media(max-width:1100px){
  .feature-note{flex-direction:column;max-width:48ch}
 }
+@media(min-width:861px) and (max-width:1100px){
+ .contract-options h3{font-size:16px;gap:8px}
+}
 @media(max-width:930px){
  .related h2{width:100%}
 }
@@ -77,9 +92,14 @@ footer p{margin-right:auto}
  .features ul{grid-template-columns:1fr;gap:24px}
  .features>p,.features li{max-width:52ch;margin-inline:auto}
  .features>p span{display:inline}
+ .contract-options ul{grid-template-columns:1fr;gap:20px;max-width:52ch;margin-inline:auto}
+ .contract-options li{padding:0}
+ .contract-options li+li{border-left:0;border-top:1px solid var(--line);padding-top:20px}
+ .contract-options p{margin:8px 0}
 }
 @media(max-width:760px){
  .sheet{max-width:620px}
+ .contract-options{scroll-margin-top:86px;padding:26px 0}
  .overview{grid-template-columns:1fr;gap:20px;padding:14px 0 24px}
  .overview figure{width:min(100%,clamp(260px,calc((100svh - 460px)*1.33),520px))}
  h1{margin-bottom:8px}
@@ -92,6 +112,7 @@ footer p{margin-right:auto}
 }
 @media(max-width:560px){
  h1{font-size:clamp(28px,8.7vw,44px)}
+ .contract-link{font-size:13px;margin-top:8px}
  .scope{padding:20px}
  figcaption{flex-wrap:wrap;gap:6px}
  .related{flex-direction:column;align-items:start;padding:32px 0}
