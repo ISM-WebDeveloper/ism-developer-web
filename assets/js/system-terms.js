@@ -71,13 +71,13 @@
     return tip;
   }
 
-  function bind(trigger, codes, hoverTarget = trigger) {
+  function bind(trigger, codes) {
     const tip = tooltip(codes);
     trigger.setAttribute("aria-describedby", tip.id);
-    hoverTarget.addEventListener("pointerenter", e => {
+    trigger.addEventListener("pointerenter", e => {
       if (e.pointerType === "mouse") show(trigger, tip);
     });
-    hoverTarget.addEventListener("pointerleave", e => {
+    trigger.addEventListener("pointerleave", e => {
       if (e.pointerType === "mouse" && active?.trigger === trigger) leave();
     });
     trigger.addEventListener("focus", () => {
@@ -87,7 +87,7 @@
       if (active?.trigger === trigger) close();
     });
     trigger.addEventListener("click", e => {
-      if (trigger.tagName === "A" || (e.pointerType === "touch" && active?.trigger === trigger)) close();
+      if (e.pointerType === "touch" && active?.trigger === trigger) close();
       else show(trigger, tip);
     });
   }
@@ -113,9 +113,7 @@
     }
   }
 
-  document.querySelectorAll(".overview figcaption strong, .scope p, .contract-options h3").forEach(enhance);
-  // El enlace sigue llevando a las modalidades de contratación.
-  document.querySelectorAll(".contract-link abbr").forEach(term => bind(term.closest("a"), ["SaaS"], term));
+  document.querySelectorAll(".overview figcaption strong, .scope p, .contract-label, .contract-options h3").forEach(enhance);
 
   // Solo se observan los bloques que regeneran las clasificaciones al cambiar de selección.
   function watch(root, selector) {
