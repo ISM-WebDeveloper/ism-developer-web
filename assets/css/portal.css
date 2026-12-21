@@ -105,6 +105,20 @@
   inset:calc(100% + 24px) 0 auto;width:min(100%,1240px);
   margin:auto;padding:0 2vw;font-size:clamp(13px,1.26vw,16px)
 }
+@media (prefers-reduced-motion:no-preference){
+  html:not(.motion-reduced) [aria-controls="navSolutions"]::after{transition:transform .22s ease}
+  html:not(.motion-reduced) #navSolutions{
+    transform-origin:top;
+    transition:opacity .18s ease,transform .28s cubic-bezier(.2,.8,.2,1),display .28s allow-discrete
+  }
+  #navSolutions[hidden]{
+    opacity:0;transform:translateY(-12px) scaleY(.93);pointer-events:none
+  }
+  html:not(.motion-reduced) #navSolutions[hidden]{transition-duration:.15s}
+  @starting-style{
+    #navSolutions{opacity:0;transform:translateY(-12px) scaleY(.93)}
+  }
+}
 .sol-head,.sol-foot,#navSolutions a{display:flex;align-items:center;gap:12px}
 .sol-head,.sol-foot{padding:20px 0}
 .sol-head{justify-content:space-between;font-size:1.3em}
