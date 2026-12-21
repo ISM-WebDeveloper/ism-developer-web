@@ -1087,12 +1087,6 @@ html{scroll-padding-top:var(--section-anchor-offset)}.header[id],main > section[
   align-items:center !important;
   gap:18px !important;
 }
-.ism-portfolio-heading{
-  max-width:600px !important;
-}
-.ism-portfolio-heading h2{
-  max-width:580px !important;
-}
 .ism-portfolio-intro{
   max-width:505px !important;
   line-height:1.42 !important;
@@ -1143,12 +1137,6 @@ html{scroll-padding-top:var(--section-anchor-offset)}.header[id],main > section[
 @media (max-width:1180px){
   .ism-portfolio-header{
     grid-template-columns:minmax(0, 1fr) minmax(260px, 330px) 140px !important;
-  }
-  .ism-portfolio-heading{
-    max-width:540px !important;
-  }
-  .ism-portfolio-heading h2{
-    max-width:540px !important;
   }
 }
 

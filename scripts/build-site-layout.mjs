@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const postcss = require("../apps/configurador-servicios/node_modules/postcss");
 
-// Keep only the home navigation and footer rules, in cascade order.
+// Share the home navigation, floating contact and footer rules in cascade order.
 // Loading the entire home stylesheet would restyle the content of each page.
 function sharedStyles(read) {
     const shared = [];
@@ -13,7 +13,7 @@ function sharedStyles(read) {
         const css = postcss.parse(read("assets/css/" + name + ".css"));
         css.walkRules(rule => {
             const selectors = rule.selectors.filter(selector =>
-                /^(?:\.nav(?:bar|-)|\.premium-(?:navbar|footer)|\.footer-|\.sr-only|\.scrolled \.nav-|\.sol-(?:head|grid|foot)|#(?:navSolutions|navPortal|primaryNav)|html:not\(\.motion-reduced\) (?:#navSolutions|\[aria-controls="navSolutions"))/.test(selector)
+                /^(?:\.nav(?:bar|-)|\.premium-(?:navbar|footer)|\.footer-|\.floating-whatsapp|\.sr-only|\.scrolled \.nav-|\.sol-(?:head|grid|foot)|#(?:navSolutions|navPortal|primaryNav)|html:not\(\.motion-reduced\) (?:#navSolutions|\[aria-controls="navSolutions"))/.test(selector)
             );
             if (!selectors.length) return rule.remove();
             rule.selectors = selectors.map(s => s.startsWith(".nav-group") ? ":where(.premium-navbar) " + s : s);
@@ -32,11 +32,12 @@ export function buildSiteLayout({ root, html, versions, output, transform }) {
     const code = read("assets/css/site-layout.css") + "\n" + sharedStyles(read);
     output(stylesheet, transform({ filename: stylesheet, code: Buffer.from(code), minify: true }).code);
 
-    // The home page is the single source for both blocks. Publish static HTML
+    // The home page is the single source for shared blocks. Publish static HTML
     // so links are usable before JavaScript loads and resolvable at any depth.
     const absolute = block => block.replace(/\b(href|src)="(?![a-z]+:|\/)/gi, '$1="/');
     const nav = absolute(html.match(/<nav class="navbar premium-navbar"[\s\S]*?<\/nav>/)[0]);
-    const footer = absolute(html.match(/<footer class="footer premium-footer"[\s\S]*?<\/footer>/)[0]);
+    const whatsapp = html.match(/<a class="floating-whatsapp"[\s\S]*?<\/a>/)[0];
+    const footer = whatsapp + "\n" + absolute(html.match(/<footer class="footer premium-footer"[\s\S]*?<\/footer>/)[0]);
     const header = '<header class="site-top">\n' + nav + '\n</header>';
     const versioned = file => "/" + file + "?v=" + versions.get(file);
     const sharedResources = [

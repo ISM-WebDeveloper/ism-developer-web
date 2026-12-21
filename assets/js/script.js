@@ -158,8 +158,9 @@ if (portfolioSection) {
           <div class="ism-portfolio-use-case"><strong>Puede ayudarte si:</strong> ${item.useCase}</div>
           <div class="ism-portfolio-stack">${item.stack}</div>
           <a class="ism-portfolio-detail-link" href="${item.link}"
+            target="_blank" rel="noopener noreferrer" aria-label="Visitar sitio de ${item.name} (se abre en otra pestaña)"
             data-track-event="project_click" data-track-category="portfolio" data-track-label="${item.name}">
-            ${item.ctaLabel || "Ver implementación"} <span aria-hidden="true">→</span>
+            Visitar sitio <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
