@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { buildSiteLayout } from "./build-site-layout.mjs";
 import { minify } from "../apps/configurador-servicios/node_modules/rolldown/dist/utils-index.mjs";
 
 // Reuse the configurator's locked toolchain; install it with npm run configurator:install.
@@ -11,7 +12,7 @@ const { transform } = require("../apps/configurador-servicios/node_modules/light
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const check = process.argv.includes("--check");
 const css = ["style", "premium-motion", "privacy-consent", "accessibility", "portal", "mobile-layout", "hero-carousel"];
-const js = ["script", "reveal-compat", "privacy-consent", "analytics", "accessibility", "hero-carousel"];
+const js = ["script", "navigation", "reveal-compat", "privacy-consent", "analytics", "accessibility", "hero-carousel"];
 let count = 0;
 // Immutable assets need distinct URLs even after a rollback.
 const versions = new Map();
@@ -19,14 +20,14 @@ const versions = new Map();
 function output(relative, data) {
     const destination = path.join(root, relative);
     const bytes = Buffer.from(data);
-    if (/^assets\/(?:css|js)\/(?:style|portal|script|hero-carousel)\.min\./.test(relative)) {
+    if (/^assets\/(?:css|js)\/(?:style|portal|script|hero-carousel|navigation|privacy-consent|site-layout)\.min\./.test(relative)) {
         versions.set(relative, createHash("sha256").update(bytes).digest("hex").slice(0, 12));
     }
     if (check) {
         if (!fs.existsSync(destination) || !fs.readFileSync(destination).equals(bytes)) {
             throw new Error(relative + " is missing or stale. Run npm run build:assets.");
         }
-    } else {
+    } else if (!fs.existsSync(destination) || !fs.readFileSync(destination).equals(bytes)) {
         fs.writeFileSync(destination, bytes);
     }
     count++;
@@ -86,5 +87,6 @@ html = html.split("\n").map((line) => {
     return result;
 }).join("\n");
 output("index.html", html);
+buildSiteLayout({ root, html, versions, output, transform });
 
 console.log((check ? "Verified " : "Generated ") + count + " deterministic home assets.");

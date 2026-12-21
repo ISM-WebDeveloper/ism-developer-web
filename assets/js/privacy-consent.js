@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var preferencesOnly = document.currentScript?.hasAttribute("data-preferences-only");
   var STORAGE_KEY = "ism_privacy_consent_v1";
   var CONSENT_VERSION = 1;
   var previousFocus = null;
@@ -139,7 +140,7 @@
       '    <span class="privacy-eyebrow">Privacidad</span>',
       '    <h2 id="privacyBannerTitle">Tú decides sobre las estadísticas</h2>',
       '    <p>Usamos almacenamiento esencial para recordar tu elección. Google Analytics solo se activa si aceptas las estadísticas.</p>',
-      '    <a href="privacidad.html">Revisar política de privacidad</a>',
+      '    <a href="/privacidad.html">Revisar política de privacidad</a>',
       '  </div>',
       '  <div class="privacy-banner-actions">',
       '    <button type="button" class="privacy-button privacy-button-ghost" data-privacy-reject>Solo esenciales</button>',
@@ -175,7 +176,7 @@
       '      </span>',
       '    </label>',
       '    <div class="privacy-modal-footer">',
-      '      <a href="privacidad.html">Leer política completa</a>',
+      '      <a href="/privacidad.html">Leer política completa</a>',
       '      <button type="button" class="privacy-button privacy-button-primary" data-privacy-save>Guardar preferencias</button>',
       '    </div>',
       '  </div>',
@@ -228,7 +229,7 @@
       hideBanner();
     } else {
       applyConsent({ analytics: false }, false);
-      banner.hidden = false;
+      banner.hidden = Boolean(preferencesOnly);
     }
     dispatchConsentEvent("ism:consent-ready", storedConsent || { analytics: false });
   }

@@ -1,0 +1,47 @@
+/* The internal pages reserve the space occupied by the transparent home navbar. */
+.site-top {
+    height: 136px;
+    background: #050b14;
+    color: #f5f7fb;
+}
+.site-top, .premium-footer {
+    font: 16px/1.6 Manrope, "Segoe UI", Arial, sans-serif;
+    text-align: left;
+    letter-spacing: normal;
+}
+:is(.site-top, .premium-footer) * { box-sizing: border-box; margin: 0; padding: 0; }
+:where(.site-top, .premium-footer) a { color: inherit; text-decoration: none; }
+:where(.site-top, .premium-footer) button { font: inherit; }
+:is(.site-top, .premium-footer) :focus-visible { outline: 3px solid #38bdf8; outline-offset: 4px; }
+.site-top .nav-panel[hidden] { display: none; }
+footer.premium-footer { display: block; border: 0; width: 100%; }
+.premium-footer .footer-legal { margin-top: 8px; }
+.premium-footer .privacy-link-button { font: inherit; }
+@media (max-width: 600px) {
+    .site-top { height: 112px; }
+}
+
+/* Keep the tools' own scroll areas and action bars accessible above the footer. */
+html:has(.site-top + :is(.guide-app, #root)),
+body:has(.site-top + :is(.guide-app, #root)) { height: auto; overflow: visible; }
+.site-top + .guide-app { height: max(530px, calc(100svh - 136px)); }
+.site-top + #root .application-shell { height: max(550px, calc(100dvh - 136px)); min-height: 0; }
+.site-top + #root .main-header__identity .brand,
+.site-top + #root .main-header__actions a { display: none; }
+.site-top + #root .main-header__context { padding-left: 0; border-left: 0; }
+@media (max-width: 600px) {
+    .site-top + .guide-app { height: max(520px, calc(100svh - 112px)); }
+    .site-top + #root .application-shell { height: max(530px, calc(100dvh - 112px)); }
+}
+@media (min-width: 821px) {
+    .portfolio-page .dashboard-shell { display: flex; align-items: flex-start; }
+    .portfolio-page .project-sidebar { position: sticky; height: 100dvh; flex-shrink: 0; }
+    .portfolio-page .dashboard-shell .dashboard-main { margin-left: 0; flex: 1; min-width: 0; }
+    .portfolio-page .sidebar-head { display: none; }
+}
+body:has(.site-top + .error-card) { display: block; padding: 0; }
+.site-top + .error-card { margin: 40px auto; width: min(92%, 760px); }
+.site-top + .error-card .error-logo { display: none; }
+@media print {
+    .site-top, .premium-footer { display: none; }
+}
