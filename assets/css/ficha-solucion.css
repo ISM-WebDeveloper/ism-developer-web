@@ -7,8 +7,11 @@ a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}
 .skip-link{position:fixed;top:0;left:16px;z-index:99999;padding:10px 18px;background:#123453;transform:translateY(-110%)}
 .skip-link:focus{transform:none}
-body .site-top{position:relative;height:108px;background:transparent}
-.site-top .premium-navbar:not(.scrolled){top:0;height:100%}
+body{--sheet-nav-height:108px}
+body .site-top{position:relative;height:var(--sheet-nav-height);background:transparent}
+/* Al pasar a posición fija, un alto porcentual tomaría el alto de la ventana. */
+.site-top .premium-navbar:not(.scrolled){top:0;height:var(--sheet-nav-height)}
+.site-top .premium-navbar.scrolled.nav-hidden{transform:none}
 .sheet{width:min(1180px,90%);margin:auto}
 .breadcrumb,.actions,.related,footer .sheet{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .breadcrumb{margin-bottom:clamp(20px,4svh,36px);color:var(--muted);font-size:14px}
@@ -62,7 +65,7 @@ footer p{margin-right:auto}
  .actions{margin-top:18px}
 }
 @media(max-width:600px){
- body .site-top{height:84px}
+ body{--sheet-nav-height:84px}
 }
 @media(max-width:560px),(min-width:761px) and (max-width:1040px){
  .actions{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
@@ -88,5 +91,29 @@ footer p{margin-right:auto}
  figcaption{font-size:12px;gap:2px;padding:6px 10px}
 }
 @media(max-width:600px) and (max-height:740px){
- body .site-top{height:68px}
+ body{--sheet-nav-height:68px}
+}
+
+.stock-overview{
+ min-height:min(620px,calc(100svh - var(--sheet-nav-height) - 16px));
+ border-bottom:1px solid var(--line);
+ align-content:center;
+}
+.stock-overview + .features{border-top:0}
+.stock-overview h1{margin:0 0 14px}
+.stock-overview .lead{text-wrap:balance}
+.stock-overview .actions{display:flex}
+.stock-overview .breadcrumb{margin:0}
+@media(min-width:761px){
+ .stock-overview{grid-template-rows:auto 44px;row-gap:0}
+ .stock-overview figure{grid-column:2;grid-row:1/3}
+ .stock-overview .breadcrumb{grid-column:1;grid-row:2}
+}
+@media(max-width:760px){
+ .stock-overview{min-height:0}
+ .stock-overview .actions a{padding-inline:18px}
+ .stock-overview h1{margin-bottom:8px}
+}
+@media(max-width:760px) and (max-height:740px){
+ .stock-overview{padding-bottom:8px}
 }
