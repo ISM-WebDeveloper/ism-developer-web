@@ -57,6 +57,8 @@ h2{font-size:clamp(25px,2.4vw,34px);line-height:1.17;letter-spacing:-.035em}
 .contract-label{margin-bottom:12px;color:var(--aqua);font-size:14px;font-weight:700;line-height:1.4;text-wrap:balance}
 .contract-label ~ .actions a:not(:only-child){justify-content:center;min-width:144px}
 .contract-label ~ .actions a:not(.primary):is(:hover,:focus-visible){border-color:var(--aqua);background:#103148}
+.actions:has(> .demo-link){flex-wrap:nowrap;align-items:stretch}
+.actions:has(> .demo-link) .primary{text-align:center;text-wrap:balance}
 .contract-options a{display:inline-flex;align-items:center;gap:8px;color:var(--aqua);font-weight:700}
 .contract-options a:hover{text-decoration:underline;text-underline-offset:4px}
 .contract-options{scroll-margin-top:136px;border-top:1px solid var(--line);padding:36px 0}
@@ -123,6 +125,7 @@ footer p{margin-right:auto}
 @media(max-width:560px),(min-width:761px) and (max-width:1040px){
  .actions a{justify-content:center;text-align:center;padding:10px 18px;gap:5px;font-size:13px;line-height:1.3;min-height:46px}
  .actions svg{width:16px}
+ .contract-label ~ .actions a.demo-link{flex:0 0 32%;min-width:96px}
 }
 @media(max-width:560px){
  h1{font-size:clamp(28px,8.7vw,44px)}
