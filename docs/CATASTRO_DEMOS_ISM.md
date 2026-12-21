@@ -1,8 +1,8 @@
 # Demos de las soluciones ISM
 
-Revisión del 21 de diciembre de 2026 · 10 soluciones · 2 demos públicas conectadas en el código · 8 pendientes.
+Revisión del 21 de diciembre de 2026 · 10 soluciones · 2 demos públicas · 3 accesos con credenciales · 5 sin enlace de demo.
 
-El botón **Ver demo** abre en otra pestaña un recorrido que un visitante puede iniciar sin credenciales. Los sitios de clientes siguen en el portafolio. Los accesos privados se documentan aquí solo como referencias para el equipo.
+El botón **Ver demo** abre en otra pestaña la herramienta pública o el ingreso a la aplicación, según la ficha. Los sitios de clientes siguen en el portafolio.
 
 ## Demos disponibles
 
@@ -13,13 +13,24 @@ El botón **Ver demo** abre en otra pestaña un recorrido que un visitante puede
 
 Ambas herramientas ya están alojadas en el proyecto de Vercel de la web. Las fichas usan las rutas del mismo sitio para funcionar también en local y en el dominio propio. Las pruebas no enviaron consultas ni cotizaciones.
 
-## Ocho demos pendientes
+## Tres accesos conectados de forma provisional
+
+Se verificó que los tres botones abren un formulario de ingreso. El sitio todavía no entrega credenciales temporales. La verificación se hizo sin iniciar sesión.
+
+| Solución | Destino actual | Recorrido guiado propuesto para una cuenta de prueba |
+| --- | --- | --- |
+| [ISM Stock](ISM_STOCK_ANALISIS_Y_OFERTA_COMERCIAL.md) | [CIP](https://cip-suizcorp.vercel.app/) pide usuario y contraseña. | Abrir dos bodegas ficticias, registrar un traslado y comprobar los saldos, el responsable y el historial del movimiento. |
+| [ISM CareOps](ISM_CAREOPS_ANALISIS_Y_OFERTA_COMERCIAL.md) | [CareOps](https://ism-care-ops.vercel.app/platform/login) abre la administración global. Para la prueba se necesita un perfil de profesional independiente de esa administración. | Elegir prestación, comuna y hora en una agenda de prueba. Revisar la solicitud desde la vista del profesional sin ocupar cupos reales. |
+| [ISM-PROJECT](ISM_PROJECT_ANALISIS_Y_OFERTA_COMERCIAL.md) | [ISM-PROJECT](https://ism-proyect.vercel.app/login) abre el selector de acceso. | Seguir una propuesta ficticia hasta su proyecto, asignar una tarea y revisar la entrega y el cobro desde las vistas de equipo y cliente. |
+
+### Próxima etapa propuesta
+
+El visitante completa un formulario breve con su correo, la solución que quiere probar y el problema que busca resolver. Tras verificar el correo, recibe un enlace temporal a una cuenta de prueba con datos ficticios. Dentro de la aplicación puede iniciar, omitir o repetir el recorrido guiado de la tabla. Conviene probar primero el flujo con Stock y medir cuántas personas completan el traslado de ejemplo.
+
+## Cinco soluciones sin enlace de demo
 
 | Solución | Qué hay hoy | Qué debe poder probar el visitante antes de conectar la demo |
 | --- | --- | --- |
-| [ISM Stock](ISM_STOCK_ANALISIS_Y_OFERTA_COMERCIAL.md) | [CIP](https://cip-suizcorp.vercel.app/) pide usuario y contraseña. El acceso alternativo de Gestión Control no mostró una interfaz utilizable. | Abrir dos bodegas ficticias, registrar un traslado y comprobar los saldos, el responsable y el historial del movimiento. |
-| [ISM CareOps](ISM_CAREOPS_ANALISIS_Y_OFERTA_COMERCIAL.md) | [CareOps](https://ism-care-ops.vercel.app/) abre la administración privada. BadiaSalud opera con reservas reales. | Elegir prestación, comuna y hora en una agenda de prueba. Revisar la solicitud desde la vista del profesional sin ocupar cupos reales. |
-| [ISM-PROJECT](ISM_PROJECT_ANALISIS_Y_OFERTA_COMERCIAL.md) | [ISM-PROJECT](https://ism-proyect.vercel.app/) abre el inicio de sesión. | Seguir una propuesta ficticia hasta su proyecto, asignar una tarea y revisar la entrega y el cobro desde las vistas de equipo y cliente. |
 | [ISM BookingFlow](ISM_BOOKINGFLOW_ANALISIS_Y_OFERTA_COMERCIAL.md) | Hay antecedentes de agenda y reservas. Falta un acceso independiente de los sitios de clientes. | Elegir un servicio, comprobar los horarios disponibles, solicitar una cita y ver el estado de la solicitud en una agenda de ejemplo. |
 | [ISM CommerceFlow](ISM_COMMERCEFLOW_ANALISIS_Y_OFERTA_COMERCIAL.md) | [Boutique Base](https://ism-boutique-base.vercel.app/) mostró «Servicio temporalmente no disponible». Maige Palace es un caso de cliente. | Recuperar el catálogo de prueba, seleccionar una variante, comprobar disponibilidad y previsualizar el pedido sin contactar a una tienda real. |
 | [ISM DocFlow](ISM_DOCFLOW_ANALISIS_Y_OFERTA_COMERCIAL.md) | El piloto usa el portal de ISM-PROJECT. Falta un recorrido público de revisión. | Revisar dos versiones de un archivo de ejemplo, dejar una observación y comprobar qué versión quedó aprobada y por quién. |
